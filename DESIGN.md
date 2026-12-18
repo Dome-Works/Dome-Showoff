@@ -1,6 +1,6 @@
 # DESIGN.md: dome-works.nl
 
-Single-page Vue marketing site for **DOME** (github.com/Dome-Works/DOME, v0.7.0 preview, GPL-3.0), a self-hosted Docker manager. Audience: technical Docker and homelab users. Token and component contract lives in `DESIGN_SYSTEM.md`.
+Single-page Vue marketing site for **DOME** (github.com/Dome-Works/DOME, v0.8.0 preview, GPL-3.0), a self-hosted Docker manager. Audience: technical Docker and homelab users. Token and component contract lives in `DESIGN_SYSTEM.md`.
 
 ## Concept: "Control room under glass"
 The logo is a glass dome over three servers wired to one point. The site borrows that: dark ink background, blueprint dot-grid, and a blue glow that "domes" over each key visual. It should feel like looking at infrastructure, not at a SaaS landing page.
