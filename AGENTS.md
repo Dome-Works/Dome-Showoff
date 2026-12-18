@@ -32,7 +32,7 @@ npm run preview
 3. **Content facts only.** Copy comes from "Content facts" in `DESIGN.md`; never invent features or contradict Limits.
 4. **Reduced motion required.** Every animation is off under `prefers-reduced-motion: reduce`.
 5. **Assets live in `public/media/`**, referenced as `/media/…`.
-6. No new dependencies beyond: vue, vite, @vitejs/plugin-vue, typescript, vue-tsc, @vue/tsconfig, @fontsource-variable/geist, @fontsource-variable/geist-mono. Keep code lean.
+6. No new dependencies beyond: vue, vite, @vitejs/plugin-vue, typescript, vue-tsc, @vue/tsconfig, @fontsource-variable/geist, @fontsource-variable/geist-mono, cf (dev-only Cloudflare CLI). Keep code lean.
    Any new npm dependency (incl. transitive) must have an OSI-approved license compatible with GPL-3.0 (MIT, ISC, BSD, Apache-2.0, OFL for fonts, …). Check with the `npm query '*' --json | node -e "…"` one-liner in README ("Licenses") before adding.
 7. **Small commits per task**: message `T<id>: <summary>` (T<id> is the plan task id), ending with the trailer `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Stage explicit paths only (never `git add -A` / `git add .`). Run `git add <paths>` and `git commit` as separate calls.
 8. **Never push**, open PRs, or touch the remote.
@@ -41,6 +41,9 @@ npm run preview
 
 ## Bump the DOME version
 Edit `VERSION` in `src/site.ts` (the one place). Rebuild.
+
+## Cloudflare
+Use the repo-local `cf` CLI (`npx cf …`, a devDependency) for Cloudflare work; there is no Wrangler config. Sign in with `npx cf auth login`. The Cloudflare Claude Code plugin is enabled in `.claude/settings.json`.
 
 ## Deploy
 - Push to `main` triggers `.github/workflows/deploy.yml`: checkout → setup-node 22 + npm cache → `npm ci` → `npm run build` → configure-pages → upload-pages-artifact (`dist`) → deploy-pages.
