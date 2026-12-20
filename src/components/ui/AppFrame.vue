@@ -1,5 +1,6 @@
 <script setup lang="ts">
-defineProps<{ src: string; alt: string; width: number; height: number; eager?: boolean; glow?: boolean }>()
+// ratio: optional visible aspect ratio (e.g. "1600 / 460") that crops the shot from the top.
+defineProps<{ src: string; alt: string; width: number; height: number; eager?: boolean; glow?: boolean; ratio?: string }>()
 </script>
 
 <template>
@@ -13,6 +14,8 @@ defineProps<{ src: string; alt: string; width: number; height: number; eager?: b
       :loading="eager ? 'eager' : 'lazy'"
       :fetchpriority="eager ? 'high' : undefined"
       decoding="async"
+      :class="{ crop: ratio }"
+      :style="ratio ? { aspectRatio: ratio } : undefined"
     />
   </figure>
 </template>
@@ -54,6 +57,10 @@ defineProps<{ src: string; alt: string; width: number; height: number; eager?: b
 img {
   width: 100%;
   height: auto;
+}
+.crop {
+  object-fit: cover;
+  object-position: top;
 }
 .glow img {
   border-radius: 0 0 var(--radius-md) var(--radius-md);
