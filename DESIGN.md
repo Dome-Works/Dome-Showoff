@@ -161,7 +161,7 @@ Old media (`brag.mp4`, `hero-poster.jpg`, `sockets.jpg`, `exited-panel.jpg`, `di
 | keep | `section_viewed` | `section` (observes `[data-track-view]`) |
 | keep | `scroll_depth` | `percent` 25/50/75/100 |
 | keep | `nav_clicked` | `target` |
-| keep | `cta_clicked` | `cta`, `location`, `destination` |
+| keep | `cta_clicked` | `cta`, `location` (section id, `footer` or `page`), `destination` (in-page anchor, URL hash such as `getting-started`, or `repo`) |
 | keep | `outbound_clicked` | `url_host`, `path` |
 | change | `install_command_copied` | `step`, `method` |
 | add | `tour_tab_selected` | `tab` |
