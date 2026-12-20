@@ -12,7 +12,7 @@ const hosts = [
       { text: ps, kind: 'prompt' },
       { text: 'media-jellyfin-1          Up 9 minutes' },
       { text: 'monitoring-uptime-kuma-1  Up 6 minutes' },
-      { text: 'monitoring-ntfy-1         Up 6 minutes' },
+      { text: 'monitoring-ntfy-1         Exited (0) 6 minutes ago', kind: 'dim' },
     ],
   },
   {

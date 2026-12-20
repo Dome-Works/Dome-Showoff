@@ -67,7 +67,8 @@ function onClick(ev: MouseEvent) {
     else if (target) track('cta_clicked', { cta: label, location: where, destination: target })
     return
   }
-  track('cta_clicked', { cta: label, location: where, destination: url.hash.slice(1) || 'repo' })
+  const repo = url.host === 'github.com' && url.pathname.startsWith('/Dome-Works/DOME')
+  track('cta_clicked', { cta: label, location: where, destination: url.hash.slice(1) || (repo ? 'repo' : 'external') })
   track('outbound_clicked', { url_host: url.host, path: url.pathname })
 }
 

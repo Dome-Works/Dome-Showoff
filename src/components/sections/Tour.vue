@@ -151,6 +151,12 @@ onMounted(() => {
   width: fit-content;
   max-width: 100%;
 }
+@media (max-width: 639px) {
+  /* show every tab on phones instead of a rail that hides three of them */
+  .tablist {
+    flex-wrap: wrap;
+  }
+}
 .tab {
   flex: none;
   min-height: 44px;

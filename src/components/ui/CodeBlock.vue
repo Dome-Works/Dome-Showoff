@@ -18,7 +18,7 @@ async function copy() {
     // The `$` prompts are user-select: none, so they stay out of that copy too.
     if (code.value) getSelection()?.selectAllChildren(code.value)
   }
-  status.value = success ? 'Copied' : 'Press Ctrl+C to copy'
+  status.value = success ? 'Copied' : `Press ${/Mac|iPhone|iPad/.test(navigator.userAgent) ? 'Cmd' : 'Ctrl'}+C to copy`
   clearTimeout(timer)
   timer = setTimeout(() => (status.value = ''), 2000)
   emit('copied', { success })
@@ -32,7 +32,7 @@ async function copy() {
 </span></pre>
     <div class="actions">
       <span class="status" :class="{ ok: status === 'Copied' }" aria-live="polite">{{ status }}</span>
-      <button type="button" class="copy" aria-label="Copy command" @click="copy">
+      <button type="button" class="copy" :aria-label="`Copy: ${lines[0]}`" @click="copy">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
           <template v-if="status === 'Copied'"><path d="M20 6 9 17l-5-5" /></template>
           <template v-else>

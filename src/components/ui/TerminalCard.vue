@@ -55,7 +55,7 @@ pre {
   color: var(--text-muted);
 }
 .dim {
-  color: color-mix(in srgb, var(--text-muted) 70%, transparent);
+  color: color-mix(in srgb, var(--text-muted) 85%, transparent);
 }
 .ps {
   color: var(--status-running);

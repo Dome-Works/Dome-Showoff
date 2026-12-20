@@ -1,21 +1,13 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
 import { REPO_URL } from '../../site'
-import { reveal } from '../../motion'
 import AppFrame from '../ui/AppFrame.vue'
-
-const copy = ref<HTMLElement>()
-const shot = ref<HTMLElement>()
-onMounted(() => {
-  if (copy.value) reveal(copy.value)
-  if (shot.value) reveal(shot.value, { delay: 0.1 })
-})
+// No reveal here: the hero is above the fold and holds the LCP image.
 </script>
 
 <template>
-  <section class="hero">
+  <section id="hero" class="hero">
     <div class="container">
-      <div ref="copy" class="copy">
+      <div class="copy">
         <p class="eyebrow">// docker orchestration &amp; management engine</p>
         <h1>Your entire Docker infrastructure, <span class="accent">under one roof.</span></h1>
         <p class="sub">
@@ -27,7 +19,7 @@ onMounted(() => {
           <a class="btn secondary" :href="REPO_URL">View on GitHub</a>
         </div>
       </div>
-      <div ref="shot" class="shot">
+      <div class="shot">
         <AppFrame
           src="/media/topology.jpg"
           alt="DOME Topology tab for the host nas: the media and monitoring Compose stacks with their running containers, and a services tree of all hosts on the right."
