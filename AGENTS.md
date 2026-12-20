@@ -19,7 +19,7 @@ npm run preview
 - `src/analytics.ts`: cookieless PostHog init (EU) and `track()`; events are listed there and in the plan. Never add cookies/storage or `identify`.
 - `src/motion.ts`: reveal, stagger and fade helpers on `motion` (vanilla API); no-op under reduced motion.
 - `src/components/ui/{AppFrame,TerminalCard,CodeBlock}.vue`
-- `src/components/sections/{SiteHeader,Hero,Problem,Tour,Features,Architecture,Install,Roadmap,SiteFooter}.vue`
+- `src/components/sections/{SiteHeader,Hero,Problem,Tour,Features,Architecture,Install,SiteFooter}.vue`
 - `src/App.vue`, `src/main.ts`, `src/env.d.ts`
 - `public/CNAME`, `public/robots.txt`, `public/sitemap.xml` and `public/media/*` (logo `favicon.svg`, `favicon.png`, `apple-touch-icon.png`, `og.jpg`, product shots; see the Asset map in `DESIGN.md`). Nothing else in `public/`.
 - `index.html` (title, OG/Twitter tags, favicon, theme-color `#070B14`), `vite.config.ts` (`base: '/'`)

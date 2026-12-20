@@ -86,7 +86,6 @@ Flat: borders define surfaces, no card shadows, no hover lifts. One shadow for t
 | `Features.vue` | 12 tiles, inline Lucide SVG paths, staggered reveal. |
 | `Architecture.vue` | Inline SVG with token colours, flowing edges, bullets, mono stack tags. |
 | `Install.vue` | Two tabs (same tablist pattern), `CodeBlock`s, GitHub guide link. |
-| `Roadmap.vue` | What's next list, pre-1.0 notice (`--status-paused`), caution (`--status-error`). |
 | `SiteFooter.vue` | License, repo links, author. |
 
 Sections that should fire `section_viewed` carry `id` and `data-track-view`.
