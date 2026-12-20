@@ -3,6 +3,8 @@ import SiteHeader from './components/sections/SiteHeader.vue'
 import Hero from './components/sections/Hero.vue'
 import Problem from './components/sections/Problem.vue'
 import Tour from './components/sections/Tour.vue'
+import Features from './components/sections/Features.vue'
+import Architecture from './components/sections/Architecture.vue'
 import SiteFooter from './components/sections/SiteFooter.vue'
 </script>
 
@@ -12,7 +14,9 @@ import SiteFooter from './components/sections/SiteFooter.vue'
     <Hero />
     <Problem />
     <Tour />
-    <!-- S6 to S8: Features, Architecture, Install, Roadmap -->
+    <Features />
+    <Architecture />
+    <!-- S7 to S8: Install, Roadmap -->
   </main>
   <SiteFooter />
 </template>
