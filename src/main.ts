@@ -1,11 +1,10 @@
 import { createApp } from 'vue'
-import '@fontsource-variable/geist'
-import '@fontsource-variable/geist-mono'
+import '@fontsource-variable/jetbrains-mono'
+import '@fontsource-variable/ibm-plex-sans'
 import './styles/tokens.css'
 import './styles/base.css'
 import App from './App.vue'
-import reveal from './directives/reveal'
 import { initAnalytics } from './analytics'
 
-createApp(App).directive('reveal', reveal).mount('#app')
+createApp(App).mount('#app')
 initAnalytics()

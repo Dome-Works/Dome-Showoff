@@ -1,30 +1,37 @@
+/* Design tokens. Source of truth: DESIGN_SYSTEM.md (mirrors DOME's app tokens). */
 :root {
-  /* colors */
-  --bg: #0b0f14;
-  --bg-2: #0f1419;
-  --panel: #161b22;
-  --border: #2a3340;
-  --accent: #5a9fff;
-  --running: #3dd68c;
-  --stopped: #f85149;
-  --text: #e6edf3;
-  --muted: #8b9bb0;
-  --accent-glow: rgb(90 159 255 / 0.35);
-  --terminal: #0f141b;
-  --bg-glass: color-mix(in srgb, var(--bg) 72%, transparent);
+  /* Colors */
+  --bg: #070b14;
+  --surface: #0b1120;
+  --card: #1b2336;
+  --secondary: #1e293b;
+  --muted: #272f42;
+  --border: #334155;
+  --primary: #60a5fa;
+  --on-primary: #0f172a;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --status-running: #22c55e;
+  --status-paused: #f59e0b;
+  --status-restarting: #38bdf8;
+  --status-created: #a78bfa;
+  --status-stopped: #94a3b8;
+  --status-error: #ef4444;
+  --status-update: #38bdf8;
+  --glow: color-mix(in srgb, var(--primary) 25%, transparent);
+  --bg-glass: color-mix(in srgb, var(--surface) 80%, transparent);
 
-  /* type */
-  --font-sans: 'Geist Variable', system-ui, sans-serif;
-  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
-  --tracking-display: -0.03em;
-  --fs-display: clamp(2.5rem, 1.5rem + 5vw, 5rem);
-  --fs-h2: clamp(1.875rem, 1.2rem + 2.8vw, 3rem);
-  --fs-h3: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+  /* Type */
+  --font-sans: 'IBM Plex Sans Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --fs-display: clamp(2.25rem, 1.5rem + 3.5vw, 4rem);
+  --fs-h2: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+  --fs-h3: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
   --fs-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
   --fs-small: 0.875rem;
   --fs-eyebrow: 0.8125rem;
 
-  /* spacing */
+  /* Spacing (4px density) */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -33,28 +40,23 @@
   --space-6: 32px;
   --space-7: 48px;
   --space-8: 64px;
-  --space-9: 96px;
 
-  /* layout */
+  /* Layout */
   --container: 1200px;
-  --section-y: clamp(4rem, 3rem + 5vw, 8rem);
+  --section-y: clamp(4rem, 3rem + 4vw, 6rem);
 
-  /* radii */
-  --radius-sm: 6px;
+  /* Radius */
+  --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 20px;
   --radius-pill: 999px;
 
-  /* shadows and glows */
-  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 12px 32px rgb(0 0 0 / 0.45);
-  --shadow-frame: 0 24px 64px rgb(0 0 0 / 0.6);
-  --glow-accent: 0 0 0 1px var(--accent-glow), 0 0 48px var(--accent-glow);
+  /* Surfaces */
+  --shadow-frame: 0 24px 64px color-mix(in srgb, var(--bg) 80%, transparent);
 
-  /* motion */
+  /* Motion */
   --dur-fast: 150ms;
-  --dur-base: 300ms;
-  --dur-reveal: 700ms;
-  --dur-beam: 6s;
-  --dur-flow: 1.6s;
+  --dur-base: 200ms;
+  --dur-slow: 300ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-flow: 1.6s;
 }
