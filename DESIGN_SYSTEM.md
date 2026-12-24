@@ -1,88 +1,92 @@
 # DESIGN_SYSTEM.md: token contract
 
-`src/styles/tokens.css` implements exactly this. Components use `var(--…)` only; no raw hex/rgb in components.
+`src/styles/tokens.css` implements exactly this. Values mirror DOME's app tokens (`design-system/dome/MASTER.md` in the DOME repo).
+
+**Rule:** components use `var(--…)` only. No raw hex, `rgb()` or `rgba()` in components. Translucency uses `color-mix()` on a token, e.g. `color-mix(in srgb, var(--primary) 15%, transparent)`.
 
 ## Colors
 | Token | Value | Use |
 |---|---|---|
-| `--bg` | `#0b0f14` | page background |
-| `--bg-2` | `#0f1419` | alternate section background |
-| `--panel` | `#161b22` | cards, frames |
-| `--border` | `#2a3340` | hairlines |
-| `--accent` | `#5a9fff` | links, CTAs, glow, "under one roof." |
-| `--running` | `#3dd68c` | success / running / "after" |
-| `--stopped` | `#f85149` | pain / stopped / "before" |
-| `--text` | `#e6edf3` | body and headings |
-| `--muted` | `#8b9bb0` | secondary text (must stay ≥ 4.5:1 on `--bg`) |
-| `--accent-glow` | `#5a9fff` at .35 alpha (`rgb(90 159 255 / .35)`) | glows, beam |
-| `--terminal` | `#0f141b` | terminal card body |
-| `--bg-glass` | `color-mix(in srgb, var(--bg) 72%, transparent)` | translucent surfaces: NavBar blur bg, overlays |
+| `--bg` | `#070B14` | page background, dot-grid canvas |
+| `--surface` | `#0B1120` | header, footer, terminal body, app-frame chrome |
+| `--card` | `#1B2336` | cards, feature tiles |
+| `--secondary` | `#1E293B` | secondary buttons, chips, tab rail |
+| `--muted` | `#272F42` | hover surface, inactive tab, dot-grid dots |
+| `--border` | `#334155` | hairlines, card and frame borders |
+| `--primary` | `#60A5FA` | links, primary CTA, active tab, focus ring |
+| `--on-primary` | `#0F172A` | text on `--primary` |
+| `--text` | `#F8FAFC` | body and headings |
+| `--text-muted` | `#94A3B8` | secondary text, eyebrows, captions |
+| `--status-running` | `#22C55E` | running, success, prompt `$` |
+| `--status-paused` | `#F59E0B` | paused, warning (pre-1.0 notice) |
+| `--status-restarting` | `#38BDF8` | restarting, in progress |
+| `--status-created` | `#A78BFA` | created |
+| `--status-stopped` | `#94A3B8` | exited, stopped |
+| `--status-error` | `#EF4444` | error, caution notice |
+| `--status-update` | `#38BDF8` | image update available |
+| `--glow` | `color-mix(in srgb, var(--primary) 25%, transparent)` | the one hero glow |
+| `--bg-glass` | `color-mix(in srgb, var(--surface) 80%, transparent)` | sticky header with backdrop blur |
 
-Any other translucency uses `color-mix()` on a token, never raw `rgba()`/`rgb()` in components.
+**Contrast (WCAG, checked):** `--text-muted` on `--bg` 7.7:1, on `--card` 6.1:1, on `--muted` 5.2:1. `--primary` on `--bg` 7.7:1. `--on-primary` on `--primary` 7.0:1. `--status-error` on `--bg` 5.2:1 but only 3.9:1 on `--secondary`: use it for icons and borders there, not small text. Never convey status by colour alone; pair it with an icon or label.
 
 ## Type
-- Sans: `--font-sans: 'Geist Variable', system-ui, sans-serif` (`@fontsource-variable/geist`).
-- Mono: `--font-mono: 'Geist Mono Variable', ui-monospace, monospace` (`@fontsource-variable/geist-mono`).
-- Display tracking: `-0.03em`.
+- `--font-sans: 'IBM Plex Sans Variable', system-ui, sans-serif` (`@fontsource-variable/ibm-plex-sans`), body.
+- `--font-mono: 'JetBrains Mono Variable', ui-monospace, monospace` (`@fontsource-variable/jetbrains-mono`), h1 to h3, eyebrows, chips, commands, code.
+- Headings: mono, weight 600 to 700, tracking `-0.02em`. Body weight 400, line-height 1.6.
 
 | Token | Value |
 |---|---|
-| `--fs-display` | `clamp(2.5rem, 1.5rem + 5vw, 5rem)` (line-height 1.02) |
-| `--fs-h2` | `clamp(1.875rem, 1.2rem + 2.8vw, 3rem)` |
-| `--fs-h3` | `clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem)` |
-| `--fs-body` | `clamp(1rem, 0.96rem + 0.2vw, 1.125rem)` (line-height 1.6) |
+| `--fs-display` | `clamp(2.25rem, 1.5rem + 3.5vw, 4rem)` (line-height 1.1) |
+| `--fs-h2` | `clamp(1.75rem, 1.3rem + 2vw, 2.5rem)` |
+| `--fs-h3` | `clamp(1.125rem, 1rem + 0.5vw, 1.375rem)` |
+| `--fs-body` | `clamp(1rem, 0.96rem + 0.2vw, 1.125rem)` |
 | `--fs-small` | `0.875rem` |
-| `--fs-eyebrow` | `0.8125rem` (mono, letter-spacing 0.08em) |
+| `--fs-eyebrow` | `0.8125rem` (mono, letter-spacing 0.06em) |
 
-## Spacing (4px base)
-`--space-1: 4px` · `-2: 8px` · `-3: 12px` · `-4: 16px` · `-5: 24px` · `-6: 32px` · `-7: 48px` · `-8: 64px` · `-9: 96px`
+## Spacing (4px density, 16 to 64px)
+`--space-1: 4px` · `--space-2: 8px` · `--space-3: 12px` · `--space-4: 16px` · `--space-5: 24px` · `--space-6: 32px` · `--space-7: 48px` · `--space-8: 64px`
 
-## Layout
-- `--container: 1200px`; side gutter `--space-4` (16px) on mobile, `--space-5` (24px) from 640px.
-- `--section-y: clamp(4rem, 3rem + 5vw, 8rem)` vertical section padding.
-- Breakpoints: **640px** and **960px** (`@media (min-width: …)`, mobile first).
+Layout: `--container: 1200px`; gutter `--space-4` on mobile, `--space-5` from 640px. `--section-y: clamp(4rem, 3rem + 4vw, 6rem)`. Breakpoints 640 / 960px, mobile first. QA widths 375 / 768 / 1024 / 1440.
 
-## Radii
-`--radius-sm: 6px` · `--radius-md: 12px` · `--radius-lg: 20px` · `--radius-pill: 999px`
+## Radius
+`--radius-sm: 8px` (buttons, chips, code blocks) · `--radius-md: 12px` (cards, frames, terminal cards) · `--radius-pill: 999px` (status chips).
 
-## Shadows and glows
-- `--shadow-card: 0 1px 0 rgb(255 255 255 / .04) inset, 0 12px 32px rgb(0 0 0 / .45)`
-- `--shadow-frame: 0 24px 64px rgb(0 0 0 / .6)`
-- `--glow-accent: 0 0 0 1px var(--accent-glow), 0 0 48px var(--accent-glow)`
-- `.glow` (base.css): `radial-gradient(60% 50% at 50% 40%, var(--accent-glow), transparent 70%)` behind media.
-- Background: blueprint dot-grid on `--bg` (`radial-gradient(var(--border) 1px, transparent 1px)`, 24px grid, low opacity).
+## Surfaces
+Flat: borders define surfaces, no card shadows, no hover lifts. One shadow for the hero frame: `--shadow-frame: 0 24px 64px color-mix(in srgb, var(--bg) 80%, transparent)`. Dot-grid background: `radial-gradient(var(--muted) 1px, transparent 1px)` on a 24px grid. Focus ring: `2px solid var(--primary)`, offset 2px, always visible on `:focus-visible`; `--on-primary` and inset on `--primary` surfaces (selected tab, skip link).
 
 ## Motion
-| Token | Value |
+| Token | Value | Use |
+|---|---|---|
+| `--dur-fast` | `150ms` | hover, focus, exits |
+| `--dur-base` | `200ms` | tab cross-fade, mobile nav |
+| `--dur-slow` | `300ms` | scroll reveals |
+| `--ease-out` | `cubic-bezier(0.22, 1, 0.36, 1)` | all entrances |
+| `--dur-flow` | `1.6s` linear infinite | architecture edge dashoffset (CSS) |
+
+- JS motion goes through `src/motion.ts` only (library `motion`, vanilla `animate` / `inView` / `stagger`). Read the duration tokens there in seconds; exits faster than entrances.
+- CSS animations: only the blinking cursor and the edge dashoffset.
+- **Reduced motion:** `src/motion.ts` exits early when `matchMedia('(prefers-reduced-motion: reduce)')` matches (content shows immediately); CSS wraps both animations in `@media (prefers-reduced-motion: no-preference)`.
+
+## Components
+### Shared
+| File | Contract |
 |---|---|
-| `--dur-fast` | `150ms` (hover, focus) |
-| `--dur-base` | `300ms` (tabs, toast) |
-| `--dur-reveal` | `700ms` |
-| `--dur-beam` | `6s` linear infinite |
-| `--dur-flow` | `1.6s` linear infinite |
-| `--ease-out` | `cubic-bezier(0.22, 1, 0.36, 1)` |
+| `src/motion.ts` | `reveal(el, opts?)` and `revealStagger(container, selector)` via `inView`; `fade(el)` for tab panels and nav. No-op under reduced motion. Replaces `src/directives/reveal.ts`. |
+| `src/tabs.ts` | `useTabs(prefix, ids, onSelect)`: active tab, arrow/Home/End keys and panel fade for `Tour.vue` and `Install.vue`. |
+| `ui/AppFrame.vue` | Props `src`, `alt`, `width`, `height`, `eager?`, `glow?`, `ratio?` (visible aspect ratio, crops from the top). Plain app-window frame (`--surface` bar, `--border`, `--radius-md`). Always sets `width`/`height`; `loading="lazy"` unless `eager`. Optional glow. |
+| `ui/TerminalCard.vue` | Props `title`, `lines: { text: string; kind?: 'prompt' \| 'out' \| 'dim' }[]`. Mono, `--surface` body, `$` in `--status-running` on prompt lines, blinking cursor. |
+| `ui/CodeBlock.vue` | Props `lines: string[]`, `prompt?`. Mono block, keyboard-scrollable labelled region, with a copy button; copies without the `$` prompt; emits `copied` with `{ success }`. `Install.vue` turns that into `install_command_copied`. |
 
-- **Reveal:** directive `v-reveal` (`src/directives/reveal.ts`, one IntersectionObserver) adds `.is-visible` once the element enters view. CSS: revealed elements start `opacity: 0; transform: translateY(16px)`; `.is-visible` transitions to `opacity: 1; transform: none` over `--dur-reveal` `--ease-out`. Optional stagger via `--reveal-delay`.
-- **Border beam:** conic-gradient (accent) rotating via animated `@property --beam-angle`, `--dur-beam`. `HeroSection` owns the hero video's beam CSS.
-- **Edge flow:** architecture SVG edges use `stroke-dasharray` + animated `stroke-dashoffset`, `--dur-flow`.
-- **Reduced motion:** `@media (prefers-reduced-motion: reduce)` disables all animations and transitions (beam, flow, toast slide, hover transforms); `v-reveal` adds `.is-visible` immediately; hero video stays paused on its poster.
+### Sections (`src/components/sections/`)
+| File | Contract |
+|---|---|
+| `SiteHeader.vue` | Sticky, `--bg-glass` + blur. Logo, anchors, version chip, `Ctrl K` hint, GitHub button; mobile toggle with `aria-expanded` that moves focus to the first link; skip link to `#main`. |
+| `Hero.vue` | H1, sub, two CTAs, eager `AppFrame` with glow. |
+| `Problem.vue` | Three `TerminalCard`s plus the Overview `AppFrame`. |
+| `Tour.vue` | `role=tablist`, roving `tabindex`, arrow/Home/End keys, one `AppFrame` per tab, cross-fade via `src/motion.ts`. |
+| `Features.vue` | 12 tiles, inline Lucide SVG paths, staggered reveal. |
+| `Architecture.vue` | Inline SVG with token colours, flowing edges, bullets, mono stack tags. |
+| `Install.vue` | Pre-1.0 and caution notices, two tabs (same tablist pattern), `CodeBlock`s, GitHub guide link. |
+| `SiteFooter.vue` | License, repo links, author. |
 
-## Component inventory
-### UI primitives (`src/components/ui/`)
-| Component | Props | Slots / notes |
-|---|---|---|
-| `BrowserFrame.vue` | `title?: string` | default slot (the screenshot). Window chrome (three dots + title). For raw UI screenshots only, never the hero video. |
-| `TerminalCard.vue` | `title: string`, `lines: { text: string; kind?: 'prompt' \| 'out' \| 'dim' }[]` | No slots. Mono, `--terminal` body; `prompt` lines get a `$`. Content is fictional but plausible `docker ps` output, using container names from the screenshots. |
-
-### Shell and sections
-| Component | File | Anchor id |
-|---|---|---|
-| NavBar | `src/components/NavBar.vue` | n/a |
-| HeroSection | `src/components/sections/HeroSection.vue` | n/a |
-| ContrastSection | `src/components/sections/ContrastSection.vue` | `#diagram` |
-| ShowcaseSection | `src/components/sections/ShowcaseSection.vue` | n/a |
-| FeatureGrid | `src/components/sections/FeatureGrid.vue` | `#features` |
-| ArchitectureSection | `src/components/sections/ArchitectureSection.vue` | `#architecture` |
-| InstallSection | `src/components/sections/InstallSection.vue` | `#install` |
-
-`App.vue` imports every section in order (T0.3); later tasks must not edit `App.vue` or `main.ts`.
+Sections that should fire `section_viewed` carry `id` and `data-track-view`.

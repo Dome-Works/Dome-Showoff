@@ -1,79 +1,174 @@
 # DESIGN.md: dome-works.nl
 
-Single-page Vue marketing site for **DOME** (github.com/Dome-Works/DOME, v0.8.0 preview, GPL-3.0), a self-hosted Docker manager. Audience: technical Docker and homelab users. Token and component contract lives in `DESIGN_SYSTEM.md`.
+Single-page Vue marketing site for **DOME** (github.com/Dome-Works/DOME, v0.8.0 preview, GPL-3.0), a self-hosted Docker manager. Audience: engineers, Docker and homelab users. Token and component contract: `DESIGN_SYSTEM.md`.
 
-## Concept: "Control room under glass"
-The logo is a glass dome over three servers wired to one point. The site borrows that: dark ink background, blueprint dot-grid, and a blue glow that "domes" over each key visual. It should feel like looking at infrastructure, not at a SaaS landing page.
+## Concept: "ops console"
+The page reads like a DOME session. Same dark tokens, same fonts, same logo as the v0.8.0 app, so real screenshots blend into the page. Dot-grid canvas background (as in the Topology view), mono eyebrows like `// 01 · topology`, a header styled like the app header with a `Ctrl K` hint chip, screenshots in a plain app-window frame, terminal cards for the "before" state.
 
-## Design direction (8 points)
-| # | Decision | Rationale |
+## Design direction
+| # | Decision | Why |
 |---|---|---|
-| 1 | **Palette = the app's own tokens** (`#0b0f14` bg, `#0f1419` bg-2, `#161b22` panel, `#2a3340` border, `#5a9fff` accent, `#3dd68c` running, `#f85149` stopped, `#e6edf3` text, `#8b9bb0` muted) | Screenshots blend into the page. Green = works, red = pain. No new brand colors. |
-| 2 | **Type:** Geist (display + body, tight tracking on headlines); Geist Mono for anything Docker-ish (commands, container names, eyebrows like `// 02 · how it works`). Self-hosted via `@fontsource-variable/geist` and `@fontsource-variable/geist-mono` | Matches the app's sans. Mono eyebrows are the techy signal Docker users spot. No Google Fonts call, so GDPR-clean. |
-| 3 | **Flash, but cheap:** radial blue glow behind media, animated border beam on the hero video, flowing `stroke-dashoffset` edges in the architecture SVG, scroll-reveal rise | All CSS plus one IntersectionObserver directive. No GSAP or three.js. All off under `prefers-reduced-motion`. |
-| 4 | **The flex is a contrast, not a claim.** Before: three terminal cards (`ssh homelab` / `ssh nas` / `ssh edge-pi` with walls of `docker ps`; fictional but plausible output, using container names from the screenshots). After: the diagram screenshot. Headline: *"Other managers give you a table. DOME gives you a map."* | Show the pain, then the map. |
-| 5 | **Real UI only.** Every product image is a real DOME capture with fictional homelab data. Only embellishment: an HTML toast "Started uptime-kuma." that reproduces the app's real toast text over the exited-state screenshot. | Honesty; no mockups. |
-| 6 | **Copy voice:** short, imperative, concrete nouns (`docker ps`, Compose, volumes, GHCR). No "revolutionary" or "seamless". Preview label stays honest. | Technical readers distrust hype. |
-| 7 | **Layout:** single column, max ~1200px, generous vertical rhythm, one idea per section. Mobile: media full-bleed, terminal trio stacks, nav collapses to logo + GitHub. | Simple and scannable. |
-| 8 | **Hero framing:** the video is already a composed piece with its own stage. It gets a plain glowing rounded frame, not fake browser chrome. `BrowserFrame` is reserved for raw UI screenshots. Poster is a mid-video still, not `brag.jpg` (which repeats the H1 tagline). | Avoid double chrome and repeated copy. |
+| 1 | **Palette = the app's tokens** (`design-system/dome/MASTER.md` in the DOME repo). Dark only, "code dark + run green". | Screenshots blend in. No new brand colours. |
+| 2 | **Type = the app's fonts.** JetBrains Mono for headings, eyebrows, commands and code; IBM Plex Sans for body. Bundled via `@fontsource-variable`, no CDN. | Technical signal; GDPR-clean. |
+| 3 | **Flat surfaces.** Borders define surfaces; minimal glow (one subtle primary glow behind the hero shot). | Matches the app; no SaaS gloss. |
+| 4 | **Motion is small and optional.** `motion` (vanilla API) for scroll reveals, tab cross-fades and the mobile nav; CSS only for the blinking cursor and SVG edge flow. 150 to 300ms ease-out. All off under reduced motion. | Feels alive, never in the way. |
+| 5 | **Show, don't claim.** Before: three terminal cards with `docker ps` per host. After: the Overview screenshot. | Engineers trust a contrast more than adjectives. |
+| 6 | **Real UI only.** Every product image is a real DOME v0.8.0 capture with fictional homelab data. No mockups, no overlays that fake UI. | Honesty. |
+| 7 | **Layout:** single column, max ~1200px, one idea per section. Checked at 375 / 768 / 1024 / 1440. Mobile: header collapses, terminal cards and tabs stack. | Scannable. |
+| 8 | **Accessible by default:** visible focus ring, `role=tablist` with arrow keys, text contrast ≥ 4.5:1, images with `width`/`height` and alt text. | Keyboard and screen-reader users are engineers too. |
 
-## Page structure (one component per section)
-| # | Component (`src/components/…`) | Anchor | Content |
+## Page structure (one component per section, `src/components/sections/`)
+| # | Component | Anchor | Content |
 |---|---|---|---|
-| 1 | `NavBar.vue` | n/a | Sticky blur; logo + "DOME"; anchors Diagram · Features · Architecture · Install; GitHub button. |
-| 2 | `sections/HeroSection.vue` | n/a | `v{VERSION} preview` pill (from `src/site.ts`, not hard-coded). H1 is the tagline, with "under one roof." in accent. Sub is the share-copy hook. CTAs: "Get started" (→ `#install`) and "Star on GitHub". Media `media/brag.mp4` (autoplay muted loop playsinline) with poster, in a glow frame with border beam, plus mute/unmute button. The video has a soundtrack. |
-| 3 | `sections/ContrastSection.vue` | `#diagram` | 3 `TerminalCard`s vs `media/diagram-overview.jpg` in `BrowserFrame`. Three rows: "Rows of containers and visual clutter → Visual diagram with grouped nodes" · "Multiple SSH sessions for multiple hosts → All hosts in 1 app, divided by tabs" · "Manage through docker-commands → Easy-to-use buttons & live feedback". |
-| 4 | `sections/ShowcaseSection.vue` | n/a | Three alternating rows (below). |
-| 5 | `sections/FeatureGrid.vue` | `#features` | Bento of 8 cards from the Content facts. Inline SVG icons, no icon library. |
-| 6 | `sections/ArchitectureSection.vue` | `#architecture` | Inline SVG: Browser → Client → Server → Socket ×3 → Docker Engine, with animated edges. Caption: "DOME never exposes your Docker daemon directly. The Server talks to your connected hosts through Sockets, so only the operations DOME needs are exposed through the DOME API, not the raw Docker API." |
-| 7 | `sections/InstallSection.vue` | `#install` | Deliberately simple (detailed steps live in the repo README). Centered: eyebrow "// 07 · get started", H2 "Up in 60 seconds.", one muted line ("Self-hosted right in Docker, the place you know best. One main host & one Socket per additional Docker environment, and never look back to the Docker CLI."), one copyable quick-start command (`curl -fsSL …/docker-compose.yml -o docker-compose.yml && docker compose up -d`, implemented locally in the component, `$` prompt not copied) with a small muted line below ("Then open `http://localhost:5200` and register the local Socket at `http://socket:8080`, or any additional sockets through `http://device-ip:5110`."), and one primary button "Get started on GitHub" → `{REPO_URL}#readme`. |
-
-### Showcase rows (section 4)
-- "Every host. One registry." → `media/sockets.jpg`, hotspot ring on the three green status dots at **left 2.5%, top 42.9 / 56.9 / 70.9%**.
-- "Spot it. Start it." → `media/exited-panel.jpg`, hotspot ring on ▶ at **left 67.3%, top 31.6%**. When the row enters view, an HTML toast "Started uptime-kuma." slides in at bottom-right with a green check.
-- "Write Compose. Deploy." → `media/compose-editor.jpg`, hotspot ring on the Save button at **left 93.3%, top 90.6%**, ring size 7.6% of image width (optional third `spots` value; Save is 97x54px in the 1600px crop, ring = 1.25 x width).
+| 1 | `SiteHeader.vue` | n/a | Logo (inline SVG) + "DOME"; anchors Tour · Features · Architecture · Install; `v{VERSION} preview` chip; `Ctrl K` hint chip; GitHub button. Collapses on mobile. |
+| 2 | `Hero.vue` | n/a | H1 "Your entire Docker infrastructure, under one roof."; sub = the About line; CTAs "Get started" (`#install`) and "View on GitHub". Large Overview or Topology shot in `AppFrame` with a subtle primary glow. |
+| 3 | `Problem.vue` | `#problem` | H2 "Stop SSH-ing into every host." Three `TerminalCard`s (`ssh nas`, `ssh local`, `ssh edge-pi`, `docker ps` output using the fictional container names from the shots) next to the Overview shot. |
+| 4 | `Tour.vue` | `#tour` | Tabs, one real shot each: Topology · Containers · Stacks (Compose editor) · Command palette (Ctrl+K) · Hosts. `role=tablist`, arrow keys. |
+| 5 | `Features.vue` | `#features` | Spec grid of the 12 features below, inline SVG icons (Lucide paths, no library). |
+| 6 | `Architecture.vue` | `#architecture` | Inline SVG of the README diagram (Browser → Client → Server API → SQLite; Server → "HTTPS + key" → Socket A/B → Docker Engine A/B), edges animate unless reduced motion. The 4 architecture bullets. Tech stack as mono tags. |
+| 7 | `Install.vue` | `#install` | Both warnings (below), then tabs "Published images" and "From source", commands verbatim (below). `CodeBlock` with copy button (`$` not copied). Link "Full guide on GitHub" → `{REPO_URL}#getting-started`. |
+| 8 | `SiteFooter.vue` | n/a | GPL-3.0; links Releases · Changelog · Discussions · Issues · Security; "Made by MathijsNabbe". |
 
 ## Copy voice
 **Do**
-- Short, imperative sentences. Concrete nouns: `docker ps`, Compose, volumes, GHCR, Socket.
+- Short, imperative sentences. Concrete nouns: `docker ps`, Compose, Socket, host, volume, GHCR.
 - Mono for commands, container names, eyebrows.
-- No em dashes in site copy.
-- Keep the "v{VERSION} preview" pill.
-- Contrast the *experience* (list vs map).
+- Keep the `v{VERSION} preview` chip (from `src/site.ts`, never hard-coded).
+- Be honest about limits.
 
 **Don't**
+- No em dashes anywhere (copy, alt text, docs).
 - No "revolutionary", "seamless", "powerful", "next-gen", "effortless".
 - No competitor names.
-- No invented features, metrics, testimonials, or star counts.
-- No claims that contradict Limits (see Content facts).
-- No fake browser chrome around the hero video.
+- No invented features, metrics, testimonials or star counts.
+- Nothing that contradicts the Limits list.
 
-## Content facts (from DOME README. Agents must not invent beyond these.)
-- Tagline: "Your entire Docker infrastructure, under one roof." Name: "Docker Orchestration & Management Engine".
-- Hook: "Stop SSH-ing to every device separately. Stop cluttering your desktop with multiple terminals to manage your Docker infrastructure. DOME shows every container on every host in one browser-app, grouped and manageable right from there."
-- Features: multi-host (one Socket agent per Docker host); diagram tab per host; containers grouped by Compose stack; container state, image and mounted-volume size; volume name, mount path, size and RO/RW; update badge when a newer Docker Hub or public GHCR tag exists; start/stop/delete from the details panel; create, edit and deploy Compose stacks (Monaco editor) and managed vs read-only stacks; Socket version mismatch warnings; SQLite with auto migrations; `linux/amd64` + `linux/arm64` images; opt-in anonymous telemetry.
-- Install commands are reference facts. The site shows only the one-line quick start from Page structure §7; the rest is README only. Install (published), verbatim: `docker compose pull` then `docker compose up -d`. Then open `http://localhost:5200/sockets` and register a Socket named `Local` at `http://socket:8080`.
-- From source (README only), verbatim: `git clone https://github.com/Dome-Works/DOME.git` / `cd DOME` / `docker compose -f dev.docker-compose.yml up --build -d`.
-- Stack: .NET 10 + FastEndpoints + EF Core/SQLite server, React 19 + React Flow client, Socket agent on the Docker Unix socket.
-- Limits (never contradict them): no TLS between server and socket; no network or dependency edges yet; update checks cover Docker Hub + public GHCR only.
+## Content facts (source: DOME README and CHANGELOG v0.8.0. Do not invent beyond these.)
+
+**Identity**
+- Name: DOME, "Docker Orchestration & Management Engine".
+- Tagline: "Your entire Docker infrastructure, under one roof."
+- One-liner: "DOME is a self-hosted web app that shows and manages the Docker containers and Compose stacks on all your hosts from one place."
+- About: one dashboard for every Docker host. A small agent, the **Socket**, runs on each host and talks to the local Docker Engine. The **Server** stores your hosts and collects their data from the Sockets. The **Client** is the web interface in the browser. See which containers run where, how they group into Compose stacks, which images have updates and which volumes they use. Start, stop and delete containers; create, edit and deploy Compose stacks.
+
+**Features (12)**
+| Feature | Fact |
+|---|---|
+| Overview | A card per host with its status, running containers and available image updates. Hosts that need attention come first. |
+| Multi-host | Connect any number of Docker hosts, each through its own Socket. |
+| Topology | A diagram per host that shows its containers grouped by Compose stack. |
+| Containers | A sortable, filterable table. Start or stop one or several containers, or delete a container and optionally its anonymous volumes. |
+| Stacks | Create, edit and deploy Compose stacks in a built-in editor. Bring down and delete stacks. Stacks found on the host but not made in DOME are read-only. |
+| Volumes | Name, mount path, size and read-only or read-write status for every mounted volume. |
+| Image updates | An icon shows when a newer tag of a public Docker Hub or GHCR image exists. |
+| Search | A command palette (Ctrl+K or Cmd+K) to jump to any page, host, stack, container or volume, and to run actions on it. |
+| Host status | Reachability, pairing and version status for every Socket, with a reminder when a Socket's version differs from the Server's. |
+| Sign-in | One admin account, created during onboarding. |
+| Privacy | Anonymous usage statistics are off by default; you choose during onboarding. |
+| Deployment | Published images for `linux/amd64` and `linux/arm64`. The database updates itself at startup. |
+
+**v0.8.0 specifics (CHANGELOG):** host-centric navigation (Hosts, each with Topology, Containers, Stacks and Settings tabs); hierarchical service selector; Overview page; command palette that can also start, stop or deploy the selected container or stack; new dark look with new colours, fonts and logo, and a dark Compose editor.
+
+**Tech stack**
+| Part | Built with |
+|---|---|
+| Client | React 19, TypeScript, Vite, React Router, TanStack Query, React Flow, Tailwind CSS, shadcn/ui (Radix UI), Monaco editor |
+| Server | .NET 11, ASP.NET Core, FastEndpoints, Entity Framework Core, SQLite, Refit |
+| Socket | .NET 11, ASP.NET Core, Docker.DotNet, Docker Compose v2 |
+| Tests | xUnit v3, FakeItEasy, FsCheck |
+| Delivery | Docker images on GitHub Container Registry, nginx for the Client |
+
+**Architecture (4 bullets, verbatim)**
+- The Client only talks to the Server.
+- The Server never connects to a Docker Engine. It calls each Socket over HTTPS.
+- Each Socket only talks to the Docker Engine on its own host, through the local Unix socket.
+- The Server pairs with each Socket using the Socket's key and pins the Socket's certificate.
+
+**Install: published images (verbatim)**
+1. Download `docker-compose.yml` or clone the repository.
+2. `docker compose up -d`
+3. Open `http://localhost:5200` and create the admin account.
+4. `docker logs dome-socket`, then copy the key from the `DOME SOCKET KEY` block.
+5. Go to **Hosts**, choose **Add host**: Name `Local`, Address `https://socket:8080`, Key from step 4.
+6. DOME pairs with the Socket and the host status turns green.
+- Update: `docker compose pull`, then `docker compose up -d`.
+- More hosts: run a Socket on every Docker host (the `socket` service from `docker-compose.yml`); the Server must reach it over HTTPS.
+
+**Install: from source (verbatim)**
+```
+git clone https://github.com/Dome-Works/DOME.git
+cd DOME
+docker compose -f dev.docker-compose.yml up --build -d
+```
+Then follow steps 3 to 5 above.
+
+**Security**
+- One admin account, created at onboarding on first visit. Finish onboarding right after installing.
+- Sessions are HttpOnly cookies valid for 7 days of use; logging out ends every session on all devices.
+- Login attempts are limited to 5 per minute per client address.
+- Sockets only accept requests with their key. The Server pins each Socket's self-signed certificate on pairing and refuses a different one.
+- The Client serves plain HTTP; put a TLS reverse proxy (for example Caddy or Traefik) in front of port 5200.
+
+**Telemetry (DOME app):** off by default, chosen during onboarding, changeable in Settings. When on, the Server sends one anonymous `instance_heartbeat` at startup and every 24 hours with Socket and stack counts. Never names, addresses, Compose files, container, image or host names, page views or clicks.
+
+**What's next (known gaps)**
+- More than one user, with roles and two-factor authentication
+- Built-in HTTPS for the Client
+- Live updates from Docker events instead of on-demand loading
+- Windows hosts (named pipes) and remote Docker Engines over `tcp://`
+- Networks and dependencies between containers in the topology
+- Editing and deploying stacks that were not created in DOME
+- Image update checks for private images and other registries
+
+**Warnings (show both)**
+- Pre-1.0: "DOME is in active development and is not production-ready before version 1.0. Breaking changes can occur between releases."
+- Caution: "The DOME Socket has privileged access to the Docker Engine. Run DOME on a trusted homelab or private network. Do not expose the Server, Socket or Client to the internet without extra access controls."
+
+### Limits (never contradict)
+- One admin user only. No multiple users, roles or 2FA.
+- No built-in HTTPS for the Client (Server to Socket traffic is HTTPS).
+- No live Docker events; data loads on demand.
+- No Windows hosts and no remote Docker Engines over `tcp://`; Sockets use the local Unix socket.
+- No network or dependency edges in the topology.
+- Stacks not created in DOME are read-only.
+- Update checks cover public Docker Hub and GHCR images only.
+- Not production-ready before 1.0; not for exposure to the internet.
 
 ## Asset map
-**All used assets live in `public/media/`** (served at `/media/…`; includes favicons and og image). After outputs are verified, root originals and everything unused are deleted: `brag-output.zip`, `brag.jpg`, `ChatGPT Image Sep 3, 2026, 10_55_47 AM(2).png` (and `brag.mp4`, which is moved). The repo root then holds only code, docs and LICENSE.
+All assets live in `public/media/`, referenced as `/media/…`. Product shots are **captured in S3 from local DOME v0.8.0 with fictional homelab data** (Chrome at 1600×1000, DPR 2; processed with `sips`; format webp or jpg q82, picked in S3).
 
-Zip is extracted to `$Z = <scratchpad>/zip/brag-output`.
-
-| Output (`public/…`) | Source | Processing |
+| File | Content | Source |
 |---|---|---|
-| `media/brag.mp4` | repo root `brag.mp4` | Move (it's untracked, so a plain `mv`) |
-| `media/hero-poster.jpg` | `$Z/work/stills/t6.0.jpg` (verify that it shows the diagram; otherwise pick another still from t5–t9) | jpg q80 |
-| `media/diagram-overview.jpg` | `$Z/work/shots/diag-homelab.png` (3840×2160) | crop the media stack + its 3 containers (1120×580 at +985+965, native pixels), jpg q84 |
-| `media/sockets.jpg` | `$Z/work/explore-sockets.png` (1600×900) | crop heading + table (1032×350 at +268+64, native pixels, no sidebar); green dots at **left 2.5%, top 42.9/56.9/70.9%**; jpg q84 |
-| `media/exited-panel.jpg` | `$Z/work/shots/kuma-pane.png` (3840×2160; uptime-kuma exited + details panel) | crop node + details panel (2899×1536 at +922+480), resize to 1600×848; ▶ at **left 67.3%, top 31.6%**; jpg q84 |
-| `media/compose-editor.jpg` | `$Z/work/shots/compose.png` (3840×2160, Edit compose file modal) | crop the dialog (3149×1757 at +346+202), resize to 1600×893; Save at **left 93.3%, top 90.6%**; jpg q84 |
-| `media/favicon.png` (64, also the nav logo), `media/apple-touch-icon.png` (180) | root `ChatGPT Image Sep 3, 2026, 10_55_47 AM(2).png` (1254², logo on a black square) | Circle mask so corners are transparent; resize |
-| `media/og.jpg` | root `brag.jpg` | Crop/resize to 1200×630 |
+| `favicon.svg` | DOME logo, also inlined in the header | `DOME/src/Dome.Client/public/favicon.svg` (S2) |
+| `favicon.png` | logo raster fallback | rendered from the SVG (S3) |
+| `apple-touch-icon.png` | 180×180 logo | rendered from the SVG (S3) |
+| `og.jpg` | 1200×630 share image | from a shot (S3) |
+| `overview.*` | Overview page, host cards | capture (S3) |
+| `topology.*` | Topology tab, stacks grouped | capture (S3) |
+| `containers.*` | Containers tab table | capture (S3) |
+| `compose-editor.*` | Stacks tab with the Compose editor open | capture (S3) |
+| `command-palette.*` | Ctrl+K palette open | capture (S3) |
+| `hosts.*` | Hosts list with status | capture (S3) |
 
-Tools: `sips` for resize, crop, convert (macOS). `sips` can't circle-mask: use a ~10-line Node script with no new dependency, or ImageMagick if `magick` exists. Keep scripts outside the zip dir; run Python with `-I`.
+Old media (`brag.mp4`, `hero-poster.jpg`, `sockets.jpg`, `exited-panel.jpg`, `diagram-overview.jpg`, old `compose-editor.jpg`) is deleted in S3. Private containers on the capture machine must never appear in a shot.
 
-## Out of scope (skipped on purpose)
-A live Vue Flow demo, a competitor-named table, i18n, extra pages, analytics, and a live GitHub star count.
+## Analytics (site)
+`src/analytics.ts` is the single entry point. PostHog EU, `cookieless_mode: 'always'`, no cookies, no localStorage or sessionStorage, no `identify`, `autocapture: false`, no session recording, no surveys, `respect_dnt: true`, skipped in dev.
+
+| Status | Event | Props |
+|---|---|---|
+| keep | `$pageview`, `$pageleave` | auto |
+| keep | `section_viewed` | `section` (observes `[data-track-view]`) |
+| keep | `scroll_depth` | `percent` 25/50/75/100 |
+| keep | `nav_clicked` | `target` |
+| keep | `cta_clicked` | `cta`, `location` (section id, `footer` or `page`), `destination` (in-page anchor, URL hash such as `getting-started`, `repo` for the DOME repo, else `external`) |
+| keep | `outbound_clicked` | `url_host`, `path` |
+| change | `install_command_copied` | `step`, `method`, `success` (clipboard write worked) |
+| add | `tour_tab_selected` | `tab` |
+| add | `install_tab_selected` | `method` |
+| add (if frames zoom) | `screenshot_zoomed` | `shot` |
+| config | `capture_performance: { web_vitals: true }`, `capture_exceptions: true` | |
+| remove | `hero_video_played`, `hero_video_progress`, `hero_video_unmuted`, `showcase_row_viewed` | |
+
+## Out of scope
+GSAP or other animation libraries beyond `motion`, a light mode, a live demo, a hero video, GitHub star counts, competitor tables, i18n, extra pages.

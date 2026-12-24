@@ -25,7 +25,8 @@ Pushing to main deploys via GitHub Actions.
 
 - Site code: GPL-3.0 (see `LICENSE`).
 - Dependencies: MIT / Apache-2.0 / ISC / BSD, plus MPL-2.0 (build-time tooling only, GPL-3.0 compatible). The dev-only `cf` CLI adds LGPL-3.0 (sharp's libvips) and CC0 (`@speed-highlight/core`); neither ships in the site.
-- Geist fonts: SIL OFL 1.1, bundled via `@fontsource-variable`.
+- JetBrains Mono and IBM Plex Sans fonts: SIL OFL 1.1, bundled via `@fontsource-variable`.
+- `motion` (animation): MIT.
 
 Every dependency, including transitive ones, must be GPL-3.0 compatible. List all licenses in use:
 

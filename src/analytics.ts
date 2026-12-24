@@ -26,6 +26,8 @@ export function initAnalytics() {
       disable_session_recording: true,
       disable_surveys: true,
       respect_dnt: true,
+      capture_performance: { web_vitals: true }, // memory only under cookieless 'always'
+      capture_exceptions: true,
     })
     queue.splice(0).forEach(([e, p]) => ph!.capture(e, p))
   }
@@ -43,25 +45,22 @@ function observeViews() {
     (entries) => {
       for (const e of entries) {
         if (!e.isIntersecting) continue
-        const el = e.target as HTMLElement
-        if (el.id) track('section_viewed', { section: el.id })
-        else track('showcase_row_viewed', { row: el.dataset.row })
-        io.unobserve(el)
+        track('section_viewed', { section: (e.target as HTMLElement).id })
+        io.unobserve(e.target)
       }
     },
-    { threshold: 0.4 },
+    // fires once a section reaches the top 60% of the viewport, so sections taller than the screen count too
+    { rootMargin: '0px 0px -40% 0px' },
   )
-  document.querySelectorAll<HTMLElement>('main section[id]').forEach((s) => io.observe(s))
-  document.querySelectorAll<HTMLElement>('#showcase .row').forEach((r, i) => {
-    r.dataset.row = ['multi-host', 'act', 'compose'][i]
-    io.observe(r)
-  })
+  document.querySelectorAll('main [data-track-view]').forEach((s) => io.observe(s))
 }
 
 function onClick(ev: MouseEvent) {
   const a = (ev.target as Element).closest<HTMLAnchorElement>('a[href]')
   if (!a) return
-  const where = a.closest('header.nav') ? 'nav' : a.closest('section')?.id || 'page'
+  let where = a.closest('section')?.id || 'page'
+  if (a.closest('header.nav')) where = 'nav'
+  else if (a.closest('footer')) where = 'footer'
   const label = a.textContent?.trim().replace(/\s+/g, ' ')
   const url = new URL(a.href)
   if (url.origin === location.origin) {
@@ -70,8 +69,8 @@ function onClick(ev: MouseEvent) {
     else if (target) track('cta_clicked', { cta: label, location: where, destination: target })
     return
   }
-  const readme = url.hash === '#readme'
-  track('cta_clicked', { cta: label, location: where, destination: readme ? 'readme' : 'repo' })
+  const repo = url.host === 'github.com' && url.pathname.startsWith('/Dome-Works/DOME')
+  track('cta_clicked', { cta: label, location: where, destination: url.hash.slice(1) || (repo ? 'repo' : 'external') })
   track('outbound_clicked', { url_host: url.host, path: url.pathname })
 }
 

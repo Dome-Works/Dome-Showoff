@@ -1,83 +1,80 @@
 <script setup lang="ts">
-defineProps<{
-  title: string
-  lines: { text: string; kind?: 'prompt' | 'out' | 'dim' }[]
-}>()
+defineProps<{ title: string; lines: { text: string; kind?: 'prompt' | 'out' | 'dim' }[] }>()
 </script>
 
 <template>
-  <div class="term" role="group" :aria-label="`Terminal: ${title}`">
-    <div class="bar">
-      <span class="dot" /><span class="dot" /><span class="dot" />
-      <span class="title">{{ title }}</span>
-    </div>
-    <pre class="body" tabindex="0"><code><span
-      v-for="(line, i) in lines"
-      :key="i"
-      class="line"
-      :class="`line--${line.kind ?? 'out'}`"
-    >{{ line.text }}
-</span></code></pre>
-  </div>
+  <figure class="term">
+    <figcaption class="bar"><span class="dots" aria-hidden="true"><span /><span /><span /></span>{{ title }}</figcaption>
+    <!-- Vue keeps whitespace inside <pre>, so the line spans stay on one template line each. -->
+    <pre><code><span v-for="(l, i) in lines" :key="i" :class="['line', l.kind ?? 'out']"><span v-if="l.kind === 'prompt'" class="ps">$ </span>{{ l.text }}
+</span><span class="line" aria-hidden="true"><span class="ps">$ </span><span class="cursor" /></span></code></pre>
+  </figure>
 </template>
 
 <style scoped>
 .term {
-  background: var(--terminal);
+  min-width: 0;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
   overflow: hidden;
-  min-width: 0;
 }
-
 .bar {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
   border-bottom: 1px solid var(--border);
+  background: var(--card);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--text-muted);
 }
-
-.dot {
+.dots {
+  display: flex;
+  gap: var(--space-2);
+}
+.dots span {
   width: 10px;
   height: 10px;
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--muted) 45%, transparent);
+  background: var(--muted);
 }
-
-.title {
-  margin-left: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: var(--fs-small);
-  color: var(--muted);
-}
-
-.body {
-  margin: 0;
+pre {
   padding: var(--space-4);
-  overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: var(--fs-small);
+  font-size: 0.8125rem;
   line-height: 1.7;
+  /* wrap instead of scrolling, so long commands never widen the page */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.prompt {
   color: var(--text);
 }
-
-.body:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
+.out {
+  color: var(--text-muted);
 }
-
-.line {
-  display: block;
+.dim {
+  color: color-mix(in srgb, var(--text-muted) 85%, transparent);
 }
-
-.line--dim {
-  color: var(--muted);
+.ps {
+  color: var(--status-running);
 }
-
-.line--prompt::before {
-  content: '$ ';
-  color: var(--running);
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background: var(--text-muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cursor {
+    animation: blink 1.1s steps(1) infinite;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
 }
 </style>
