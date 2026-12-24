@@ -29,7 +29,7 @@ async function copy() {
 <template>
   <div class="block">
     <!-- Vue keeps whitespace inside <pre>, so each line stays on one template line. -->
-    <pre ref="code"><span v-for="(l, i) in lines" :key="i" class="line"><span v-if="prompt" class="ps" aria-hidden="true">$ </span><code>{{ l }}</code>
+    <pre ref="code" tabindex="0" role="region" :aria-label="`Command: ${lines[0]}`"><span v-for="(l, i) in lines" :key="i" class="line"><span v-if="prompt" class="ps" aria-hidden="true">$ </span><code>{{ l }}</code>
 </span></pre>
     <div class="actions">
       <span class="status" :class="{ ok: status === 'Copied' }" aria-live="polite">{{ status }}</span>

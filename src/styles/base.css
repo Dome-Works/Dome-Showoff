@@ -102,6 +102,11 @@ pre {
   outline-offset: 2px;
 }
 
+/* Skip-link target: receives focus, but is not a control */
+main:focus {
+  outline: none;
+}
+
 ::selection {
   background: color-mix(in srgb, var(--primary) 35%, transparent);
   color: var(--text);

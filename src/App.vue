@@ -11,7 +11,7 @@ import SiteFooter from './components/sections/SiteFooter.vue'
 
 <template>
   <SiteHeader />
-  <main>
+  <main id="main" tabindex="-1">
     <Hero />
     <Problem />
     <Tour />

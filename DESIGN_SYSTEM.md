@@ -52,7 +52,7 @@ Layout: `--container: 1200px`; gutter `--space-4` on mobile, `--space-5` from 64
 `--radius-sm: 8px` (buttons, chips, code blocks) · `--radius-md: 12px` (cards, frames, terminal cards) · `--radius-pill: 999px` (status chips).
 
 ## Surfaces
-Flat: borders define surfaces, no card shadows, no hover lifts. One shadow for the hero frame: `--shadow-frame: 0 24px 64px color-mix(in srgb, var(--bg) 80%, transparent)`. Dot-grid background: `radial-gradient(var(--muted) 1px, transparent 1px)` on a 24px grid. Focus ring: `2px solid var(--primary)`, offset 2px, always visible on `:focus-visible`.
+Flat: borders define surfaces, no card shadows, no hover lifts. One shadow for the hero frame: `--shadow-frame: 0 24px 64px color-mix(in srgb, var(--bg) 80%, transparent)`. Dot-grid background: `radial-gradient(var(--muted) 1px, transparent 1px)` on a 24px grid. Focus ring: `2px solid var(--primary)`, offset 2px, always visible on `:focus-visible`; `--on-primary` and inset on `--primary` surfaces (selected tab, skip link).
 
 ## Motion
 | Token | Value | Use |
@@ -75,18 +75,18 @@ Flat: borders define surfaces, no card shadows, no hover lifts. One shadow for t
 | `src/tabs.ts` | `useTabs(prefix, ids, onSelect)`: active tab, arrow/Home/End keys and panel fade for `Tour.vue` and `Install.vue`. |
 | `ui/AppFrame.vue` | Props `src`, `alt`, `width`, `height`, `eager?`, `glow?`, `ratio?` (visible aspect ratio, crops from the top). Plain app-window frame (`--surface` bar, `--border`, `--radius-md`). Always sets `width`/`height`; `loading="lazy"` unless `eager`. Optional glow. |
 | `ui/TerminalCard.vue` | Props `title`, `lines: { text: string; kind?: 'prompt' \| 'out' \| 'dim' }[]`. Mono, `--surface` body, `$` in `--status-running` on prompt lines, blinking cursor. |
-| `ui/CodeBlock.vue` | Props `lines: string[]`, `prompt?`. Mono block with a copy button; copies without the `$` prompt; emits `copied` with `{ success }`. `Install.vue` turns that into `install_command_copied`. |
+| `ui/CodeBlock.vue` | Props `lines: string[]`, `prompt?`. Mono block, keyboard-scrollable labelled region, with a copy button; copies without the `$` prompt; emits `copied` with `{ success }`. `Install.vue` turns that into `install_command_copied`. |
 
 ### Sections (`src/components/sections/`)
 | File | Contract |
 |---|---|
-| `SiteHeader.vue` | Sticky, `--bg-glass` + blur. Logo, anchors, version chip, `Ctrl K` hint, GitHub button; mobile toggle with `aria-expanded`. |
+| `SiteHeader.vue` | Sticky, `--bg-glass` + blur. Logo, anchors, version chip, `Ctrl K` hint, GitHub button; mobile toggle with `aria-expanded` that moves focus to the first link; skip link to `#main`. |
 | `Hero.vue` | H1, sub, two CTAs, eager `AppFrame` with glow. |
 | `Problem.vue` | Three `TerminalCard`s plus the Overview `AppFrame`. |
 | `Tour.vue` | `role=tablist`, roving `tabindex`, arrow/Home/End keys, one `AppFrame` per tab, cross-fade via `src/motion.ts`. |
 | `Features.vue` | 12 tiles, inline Lucide SVG paths, staggered reveal. |
 | `Architecture.vue` | Inline SVG with token colours, flowing edges, bullets, mono stack tags. |
-| `Install.vue` | Two tabs (same tablist pattern), `CodeBlock`s, GitHub guide link. |
+| `Install.vue` | Pre-1.0 and caution notices, two tabs (same tablist pattern), `CodeBlock`s, GitHub guide link. |
 | `SiteFooter.vue` | License, repo links, author. |
 
 Sections that should fire `section_viewed` carry `id` and `data-track-view`.

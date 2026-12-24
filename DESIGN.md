@@ -26,7 +26,7 @@ The page reads like a DOME session. Same dark tokens, same fonts, same logo as t
 | 4 | `Tour.vue` | `#tour` | Tabs, one real shot each: Topology · Containers · Stacks (Compose editor) · Command palette (Ctrl+K) · Hosts. `role=tablist`, arrow keys. |
 | 5 | `Features.vue` | `#features` | Spec grid of the 12 features below, inline SVG icons (Lucide paths, no library). |
 | 6 | `Architecture.vue` | `#architecture` | Inline SVG of the README diagram (Browser → Client → Server API → SQLite; Server → "HTTPS + key" → Socket A/B → Docker Engine A/B), edges animate unless reduced motion. The 4 architecture bullets. Tech stack as mono tags. |
-| 7 | `Install.vue` | `#install` | Tabs "Published images" and "From source", commands verbatim (below). `CodeBlock` with copy button (`$` not copied). Link "Full guide on GitHub" → `{REPO_URL}#getting-started`. |
+| 7 | `Install.vue` | `#install` | Both warnings (below), then tabs "Published images" and "From source", commands verbatim (below). `CodeBlock` with copy button (`$` not copied). Link "Full guide on GitHub" → `{REPO_URL}#getting-started`. |
 | 8 | `SiteFooter.vue` | n/a | GPL-3.0; links Releases · Changelog · Discussions · Issues · Security; "Made by MathijsNabbe". |
 
 ## Copy voice

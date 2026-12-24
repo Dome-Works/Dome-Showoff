@@ -19,6 +19,8 @@ async function setOpen(v: boolean) {
   if (v) {
     await nextTick()
     if (nav.value) fade(nav.value)
+    // the links come before the toggle in the DOM, so Tab from the toggle would skip them
+    nav.value?.querySelector('a')?.focus()
   }
 }
 
@@ -35,6 +37,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 <template>
   <!-- class "nav" is what src/analytics.ts uses to tag nav clicks -->
   <header class="nav">
+    <a class="skip" href="#main">Skip to content</a>
     <div class="container bar">
       <a class="brand" href="#" aria-label="DOME, back to top">
         <svg viewBox="0 0 24 24" width="28" height="28" fill="none" aria-hidden="true">
@@ -94,6 +97,25 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
+}
+.skip {
+  position: absolute;
+  top: 0;
+  left: var(--space-4);
+  z-index: 1;
+  padding: var(--space-3) var(--space-4);
+  background: var(--primary);
+  color: var(--on-primary);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+}
+.skip:not(:focus) {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+.skip:focus-visible {
+  outline-color: var(--on-primary);
+  outline-offset: -4px;
 }
 .bar {
   position: relative;

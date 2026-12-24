@@ -173,6 +173,10 @@ onMounted(() => {
   color: var(--on-primary);
   font-weight: 600;
 }
+.tab[aria-selected='true']:focus-visible {
+  outline-offset: -4px;
+  outline-color: var(--on-primary);
+}
 .panels {
   display: grid;
   margin-top: var(--space-5);
