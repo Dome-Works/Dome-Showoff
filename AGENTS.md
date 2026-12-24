@@ -18,6 +18,7 @@ npm run preview
 - `src/site.ts`: `VERSION`, `REPO_URL`, `POSTHOG_KEY` (public token, hardcoded on purpose).
 - `src/analytics.ts`: cookieless PostHog init (EU) and `track()`; events are listed there and in the plan. Never add cookies/storage or `identify`.
 - `src/motion.ts`: reveal, stagger and fade helpers on `motion` (vanilla API); no-op under reduced motion.
+- `src/tabs.ts`: `useTabs`, the tab switching and keyboard logic shared by Tour and Install.
 - `src/components/ui/{AppFrame,TerminalCard,CodeBlock}.vue`
 - `src/components/sections/{SiteHeader,Hero,Problem,Tour,Features,Architecture,Install,SiteFooter}.vue`
 - `src/App.vue`, `src/main.ts`, `src/env.d.ts`

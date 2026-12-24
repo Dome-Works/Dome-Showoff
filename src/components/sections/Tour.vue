@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { nextTick, onMounted, ref } from 'vue'
-import { fade, reveal } from '../../motion'
+import { onMounted, ref } from 'vue'
+import { reveal } from '../../motion'
+import { useTabs } from '../../tabs'
 import { track } from '../../analytics'
 import AppFrame from '../ui/AppFrame.vue'
 
@@ -47,25 +48,11 @@ const tabs = [
   },
 ]
 
-const active = ref(0)
-
-async function select(i: number, focus = false) {
-  if (focus) document.getElementById(`tour-tab-${tabs[i].id}`)?.focus()
-  if (i === active.value) return
-  active.value = i
-  track('tour_tab_selected', { tab: tabs[i].id })
-  await nextTick()
-  const panel = document.getElementById(`tour-panel-${tabs[i].id}`)
-  if (panel) fade(panel)
-}
-
-function onKey(e: KeyboardEvent) {
-  const n = tabs.length
-  const next = { ArrowRight: active.value + 1, ArrowLeft: active.value - 1 + n, Home: 0, End: n - 1 }[e.key]
-  if (next === undefined) return
-  e.preventDefault()
-  select(next % n, true)
-}
+const { active, select, onKey } = useTabs(
+  'tour',
+  tabs.map((t) => t.id),
+  (id) => track('tour_tab_selected', { tab: id }),
+)
 
 const head = ref<HTMLElement>()
 const body = ref<HTMLElement>()

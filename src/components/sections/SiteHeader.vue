@@ -24,7 +24,7 @@ async function setOpen(v: boolean) {
 
 function onKey(e: KeyboardEvent) {
   if (e.key === 'Escape' && open.value) {
-    setOpen(false)
+    void setOpen(false)
     toggle.value?.focus()
   }
 }

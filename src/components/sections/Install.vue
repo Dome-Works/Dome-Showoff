@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { nextTick, onMounted, ref } from 'vue'
-import { fade, reveal } from '../../motion'
+import { onMounted, ref } from 'vue'
+import { reveal } from '../../motion'
+import { useTabs } from '../../tabs'
 import { track } from '../../analytics'
 import { REPO_URL } from '../../site'
 import CodeBlock from '../ui/CodeBlock.vue'
@@ -45,25 +46,11 @@ type Method = (typeof tabs)[number]['id']
 
 const keyStep = (steps: Step[]) => steps.findIndex((s) => s.id === 'key') + 1
 
-const active = ref(0)
-
-async function select(i: number, focus = false) {
-  if (focus) document.getElementById(`install-tab-${tabs[i].id}`)?.focus()
-  if (i === active.value) return
-  active.value = i
-  track('install_tab_selected', { method: tabs[i].id })
-  await nextTick()
-  const panel = document.getElementById(`install-panel-${tabs[i].id}`)
-  if (panel) fade(panel)
-}
-
-function onKey(e: KeyboardEvent) {
-  const n = tabs.length
-  const next = { ArrowRight: active.value + 1, ArrowLeft: active.value - 1 + n, Home: 0, End: n - 1 }[e.key]
-  if (next === undefined) return
-  e.preventDefault()
-  select(next % n, true)
-}
+const { active, select, onKey } = useTabs(
+  'install',
+  tabs.map((t) => t.id),
+  (id) => track('install_tab_selected', { method: id }),
+)
 
 function onCopied(success: boolean, step: string, method: Method) {
   track('install_command_copied', { success, step, method })

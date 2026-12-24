@@ -18,7 +18,8 @@ async function copy() {
     // The `$` prompts are user-select: none, so they stay out of that copy too.
     if (code.value) getSelection()?.selectAllChildren(code.value)
   }
-  status.value = success ? 'Copied' : `Press ${/Mac|iPhone|iPad/.test(navigator.userAgent) ? 'Cmd' : 'Ctrl'}+C to copy`
+  const modifier = /Mac|iPhone|iPad/.test(navigator.userAgent) ? 'Cmd' : 'Ctrl'
+  status.value = success ? 'Copied' : `Press ${modifier}+C to copy`
   clearTimeout(timer)
   timer = setTimeout(() => (status.value = ''), 2000)
   emit('copied', { success })

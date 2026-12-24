@@ -72,6 +72,7 @@ Flat: borders define surfaces, no card shadows, no hover lifts. One shadow for t
 | File | Contract |
 |---|---|
 | `src/motion.ts` | `reveal(el, opts?)` and `revealStagger(container, selector)` via `inView`; `fade(el)` for tab panels and nav. No-op under reduced motion. Replaces `src/directives/reveal.ts`. |
+| `src/tabs.ts` | `useTabs(prefix, ids, onSelect)`: active tab, arrow/Home/End keys and panel fade for `Tour.vue` and `Install.vue`. |
 | `ui/AppFrame.vue` | Props `src`, `alt`, `width`, `height`, `eager?`, `glow?`, `ratio?` (visible aspect ratio, crops from the top). Plain app-window frame (`--surface` bar, `--border`, `--radius-md`). Always sets `width`/`height`; `loading="lazy"` unless `eager`. Optional glow. |
 | `ui/TerminalCard.vue` | Props `title`, `lines: { text: string; kind?: 'prompt' \| 'out' \| 'dim' }[]`. Mono, `--surface` body, `$` in `--status-running` on prompt lines, blinking cursor. |
 | `ui/CodeBlock.vue` | Props `lines: string[]`, `prompt?`. Mono block with a copy button; copies without the `$` prompt; emits `copied` with `{ success }`. `Install.vue` turns that into `install_command_copied`. |

@@ -58,7 +58,9 @@ function observeViews() {
 function onClick(ev: MouseEvent) {
   const a = (ev.target as Element).closest<HTMLAnchorElement>('a[href]')
   if (!a) return
-  const where = a.closest('header.nav') ? 'nav' : a.closest('footer') ? 'footer' : a.closest('section')?.id || 'page'
+  let where = a.closest('section')?.id || 'page'
+  if (a.closest('header.nav')) where = 'nav'
+  else if (a.closest('footer')) where = 'footer'
   const label = a.textContent?.trim().replace(/\s+/g, ' ')
   const url = new URL(a.href)
   if (url.origin === location.origin) {

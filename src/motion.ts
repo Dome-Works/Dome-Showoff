@@ -5,7 +5,7 @@ import { animate, inView, stagger } from 'motion'
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const ease = [0.22, 1, 0.36, 1] as const // --ease-out
 const dur = (token: string) =>
-  parseFloat(getComputedStyle(document.documentElement).getPropertyValue(token)) / 1000 // ms token -> s
+  Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue(token)) / 1000 // ms token -> s
 
 const rise = { opacity: [0, 1], y: [16, 0] }
 
