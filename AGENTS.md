@@ -21,7 +21,9 @@ npm run preview
 - `src/tabs.ts`: `useTabs`, the tab switching and keyboard logic shared by Tour and Install.
 - `src/components/ui/{AppFrame,TerminalCard,CodeBlock}.vue`
 - `src/components/sections/{SiteHeader,Hero,Problem,Tour,Features,Architecture,Install,SiteFooter}.vue`
-- `src/App.vue`, `src/main.ts`, `src/env.d.ts`
+- `src/pages.ts`: the page list (`path`, `title`, `description`, `component`); page components live in `src/pages/` (`Home.vue`).
+- `src/App.vue` (header, the page in `<main>`, footer), `src/main.ts` (picks the page, hydrates), `src/entry-server.ts` (server render), `src/env.d.ts`
+- `scripts/prerender.mjs`: last build step; writes each page's HTML into `dist/` at the `<!--app-html-->` marker of `index.html`.
 - `public/CNAME`, `public/robots.txt`, `public/sitemap.xml` and `public/media/*` (logo `favicon.svg`, `favicon.png`, `apple-touch-icon.png`, `og.jpg`, product shots; see the Asset map in `DESIGN.md`). Nothing else in `public/`.
 - `index.html` (title, OG/Twitter tags, favicon, theme-color `#070B14`), `vite.config.ts` (`base: '/'`)
 - `.github/workflows/deploy.yml`, `.github/dependabot.yml` (monthly grouped npm + Actions updates)
