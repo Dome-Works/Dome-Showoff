@@ -59,32 +59,6 @@ import AppFrame from '../ui/AppFrame.vue'
   justify-content: center;
   gap: var(--space-3);
 }
-.btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 var(--space-5);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color var(--dur-fast) var(--ease-out);
-}
-.primary {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: var(--on-primary);
-}
-.primary:hover {
-  background: color-mix(in srgb, var(--primary) 85%, var(--text));
-}
-.secondary {
-  background: var(--secondary);
-  color: var(--text);
-}
-.secondary:hover {
-  background: var(--muted);
-}
 .shot {
   position: relative;
   z-index: 0; /* keeps the glow behind the frame but above the page */

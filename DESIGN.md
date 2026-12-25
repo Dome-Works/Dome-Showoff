@@ -31,6 +31,8 @@ The page reads like a DOME session. Same dark tokens, same fonts, same logo as t
 | 7 | `Install.vue` | `#install` | Both warnings (below), then tabs "Published images" and "From source", commands verbatim (below). `CodeBlock` with copy button (`$` not copied). Link "Full guide on GitHub" → `{REPO_URL}#getting-started`. |
 | 8 | `SiteFooter.vue` | n/a | GPL-3.0; links Releases · Changelog · Discussions · Issues · Security; "Made by MathijsNabbe". |
 
+**Error page (`/404.html`, served for unknown URLs, `noindex`, not in the sitemap):** `src/pages/NotFound.vue`. Eyebrow `// 404`, H1 "Page not found.", one line, "Back to home" primary button to `/`.
+
 **Planned pages (not built yet)**
 | Path | Content |
 |---|---|

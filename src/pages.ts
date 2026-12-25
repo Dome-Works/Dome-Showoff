@@ -1,5 +1,6 @@
 import type { Component } from 'vue'
 import Home from './pages/Home.vue'
+import NotFound from './pages/NotFound.vue'
 
 export type Page = { path: string; title: string; description: string; component: Component; preload?: string }
 
@@ -13,3 +14,11 @@ export const pages: Page[] = [
     preload: '/media/topology.jpg',
   },
 ]
+
+// served as dist/404.html for unknown URLs, so it is kept out of pages and the sitemap
+export const notFound: Page = {
+  path: '/404.html',
+  title: 'Page not found | DOME',
+  description: 'This page does not exist or has moved.',
+  component: NotFound,
+}
