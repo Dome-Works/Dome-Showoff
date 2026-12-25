@@ -13,7 +13,7 @@ for (const marker of [headMarker, htmlMarker]) {
 // the title in index.html is for the dev server only, each page brings its own
 template = template.replace(/\s*<title>DOME<\/title>/, '')
 
-const { pages, render } = await import(new URL('.ssr/entry-server.js', dist))
+const { pages, render, VERSION, REPO_URL } = await import(new URL('.ssr/entry-server.js', dist))
 
 for (const key of ['title', 'description']) {
   if (new Set(pages.map((page) => page[key])).size !== pages.length) {
@@ -23,6 +23,28 @@ for (const key of ['title', 'description']) {
 
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }
 const escape = (value) => value.replace(/[&<>"]/g, (char) => entities[char])
+// JSON-LD for the home page; \u003c keeps the JSON from closing the script tag
+const structuredData = (page) =>
+  JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebSite', name: 'DOME', url: `${origin}/` },
+      {
+        '@type': 'SoftwareApplication',
+        name: 'DOME',
+        alternateName: 'Docker Orchestration & Management Engine',
+        description: page.description,
+        url: `${origin}/`,
+        applicationCategory: 'DeveloperApplication',
+        operatingSystem: 'Linux',
+        softwareVersion: VERSION,
+        license: 'https://www.gnu.org/licenses/gpl-3.0.html',
+        image,
+        sameAs: REPO_URL,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+      },
+    ],
+  }).replace(/</g, '\\u003c')
 
 function head(page) {
   const title = escape(page.title)
@@ -46,6 +68,7 @@ function head(page) {
     `<meta name="twitter:title" content="${title}" />`,
     `<meta name="twitter:description" content="${description}" />`,
     `<meta name="twitter:image" content="${image}" />`,
+    page.path === '/' && `<script type="application/ld+json">${structuredData(page)}</script>`,
   ]
     .filter(Boolean)
     .join('\n    ')
