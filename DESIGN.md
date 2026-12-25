@@ -1,6 +1,6 @@
 # DESIGN.md: dome-works.nl
 
-Single-page Vue marketing site for **DOME** (github.com/Dome-Works/DOME, v0.8.0 preview, GPL-3.0), a self-hosted Docker manager. Audience: engineers, Docker and homelab users. Token and component contract: `DESIGN_SYSTEM.md`.
+Vue marketing site for **DOME** (github.com/Dome-Works/DOME, v0.8.0 preview, GPL-3.0), a self-hosted Docker manager. Audience: engineers, Docker and homelab users. Token and component contract: `DESIGN_SYSTEM.md`.
 
 ## Concept: "ops console"
 The page reads like a DOME session. Same dark tokens, same fonts, same logo as the v0.8.0 app, so real screenshots blend into the page. Dot-grid canvas background (as in the Topology view), mono eyebrows like `// 01 · topology`, a header styled like the app header with a `Ctrl K` hint chip, screenshots in a plain app-window frame, terminal cards for the "before" state.
@@ -18,16 +18,59 @@ The page reads like a DOME session. Same dark tokens, same fonts, same logo as t
 | 8 | **Accessible by default:** visible focus ring, `role=tablist` with arrow keys, text contrast ≥ 4.5:1, images with `width`/`height` and alt text. | Keyboard and screen-reader users are engineers too. |
 
 ## Page structure (one component per section, `src/components/sections/`)
+**Home page (`/`)**
+
 | # | Component | Anchor | Content |
 |---|---|---|---|
-| 1 | `SiteHeader.vue` | n/a | Logo (inline SVG) + "DOME"; anchors Tour · Features · Architecture · Install; `v{VERSION} preview` chip; `Ctrl K` hint chip; GitHub button. Collapses on mobile. |
-| 2 | `Hero.vue` | n/a | H1 "Your entire Docker infrastructure, under one roof."; sub = the About line; CTAs "Get started" (`#install`) and "View on GitHub". Large Overview or Topology shot in `AppFrame` with a subtle primary glow. |
-| 3 | `Problem.vue` | `#problem` | H2 "Stop SSH-ing into every host." Three `TerminalCard`s (`ssh nas`, `ssh local`, `ssh edge-pi`, `docker ps` output using the fictional container names from the shots) next to the Overview shot. |
-| 4 | `Tour.vue` | `#tour` | Tabs, one real shot each: Topology · Containers · Stacks (Compose editor) · Command palette (Ctrl+K) · Hosts. `role=tablist`, arrow keys. |
+| 1 | `SiteHeader.vue` | n/a | Logo (inline SVG) + "DOME"; brand link to `/#`; home section links (`/#tour` etc.) Tour · Features · Architecture, then Install (`/install/`); `v{VERSION} preview` chip; `Ctrl K` hint chip; GitHub button. Collapses on mobile. |
+| 2 | `Hero.vue` | n/a | H1 "Your entire Docker infrastructure, under one roof."; sub = the About line; CTAs "Get started" (`/install/`) and "View on GitHub". Large Overview or Topology shot in `AppFrame` with a subtle primary glow. |
+| 3 | `Problem.vue` | `#problem` | H2 "Stop SSH-ing into every host." Three `TerminalCard`s (`ssh nas`, `ssh local`, `ssh edge-pi`, `docker ps` output using the fictional container names from the shots) next to the Overview shot and its caption, then a link "Manage Docker on multiple hosts" to `/multi-host/`. |
+| 4 | `Tour.vue` | `#tour` | Tabs, one real shot each: Topology · Containers · Stacks (Compose editor) · Command palette (Ctrl+K) · Hosts. `role=tablist`, arrow keys. The Stacks tab shows a link "Edit and deploy Compose stacks in the browser" to `/compose/` under its text. |
 | 5 | `Features.vue` | `#features` | Spec grid of the 12 features below, inline SVG icons (Lucide paths, no library). |
 | 6 | `Architecture.vue` | `#architecture` | Inline SVG of the README diagram (Browser → Client → Server API → SQLite; Server → "HTTPS + key" → Socket A/B → Docker Engine A/B), edges animate unless reduced motion. The 4 architecture bullets. Tech stack as mono tags. |
-| 7 | `Install.vue` | `#install` | Both warnings (below), then tabs "Published images" and "From source", commands verbatim (below). `CodeBlock` with copy button (`$` not copied). Link "Full guide on GitHub" → `{REPO_URL}#getting-started`. |
-| 8 | `SiteFooter.vue` | n/a | GPL-3.0; links Releases · Changelog · Discussions · Issues · Security; "Made by MathijsNabbe". |
+| 7 | `GetStarted.vue` | `#install` | Short on purpose: both warnings (below), the `docker-compose.yml` link, `docker compose up -d` and an "Open the install guide" button to `/install/`. |
+| 8 | `SiteFooter.vue` | n/a | GPL-3.0; a "Guides" nav: Install guide `/install/` · Multiple hosts `/multi-host/` · Compose stacks `/compose/`; a "Project links" nav: Releases · Changelog · Discussions · Issues · Security; "Made by MathijsNabbe". |
+
+**Install guide (`/install/`, `src/pages/InstallGuide.vue`)**
+
+| # | Part | Anchor | Content |
+|---|---|---|---|
+| 1 | `PageIntro` | n/a | Eyebrow `// install guide`, H1 "Install DOME with Docker Compose", lead with prerequisite and platforms. |
+| 2 | `Install.vue` | `#install` | Eyebrow `// setup`, H2 "Start DOME and add your first host." Both warnings (below), then tabs "Published images" and "From source", commands verbatim (below). `CodeBlock` with copy button (`$` not copied). "More hosts" links to `/multi-host/#add-host`; "Full guide on GitHub" → `{REPO_URL}#getting-started`. |
+| 3 | `AppFrame` | n/a | `hosts.jpg` with a one-line caption. |
+| 4 | `PageSection` | `#pin-version` | Image tags; replace `latest` in all three images. |
+| 5 | `PageSection` | `#configuration` | Environment variables table; `DOME_COMPOSE_ROOT` note. |
+| 6 | `PageSection` | `#backups` | What is stored where, full backup, `down -v` warning. |
+| 7 | `PageSection` | `#reset-password` | The 5 steps and the warning. |
+| 8 | `PageSection` | `#https` | TLS reverse proxy, `X-Forwarded-Proto`, no internet exposure. |
+
+**Multi-host (`/multi-host/`, `src/pages/MultiHost.vue`)**
+
+| # | Part | Anchor | Content |
+|---|---|---|---|
+| 1 | `PageIntro` | n/a | Eyebrow `// multi-host`, H1 "Manage Docker on multiple hosts", lead, one sentence for people looking for an alternative, "Install DOME" primary button to `/install/`. |
+| 2 | `AppFrame` | n/a | `overview.jpg` with a one-line caption. |
+| 3 | `PageSection` | `#sockets` | What the Socket, Server and Client do and how they connect. |
+| 4 | `PageSection` | `#add-host` | Numbered steps: run a Socket, get its key, **Add host**. |
+| 5 | `AppFrame` | n/a | `hosts.jpg` with a one-line caption. |
+| 6 | `PageSection` | `#overview` | Overview cards, host status, per-host tabs, command palette. |
+| 7 | `PageSection` | `#troubleshooting` | The troubleshooting facts, one H3 per problem. |
+| 8 | `PageSection` | `#limits` | Limits that matter with multiple hosts. |
+
+**Compose (`/compose/`, `src/pages/Compose.vue`)**
+
+| # | Part | Anchor | Content |
+|---|---|---|---|
+| 1 | `PageIntro` | n/a | Eyebrow `// compose`, H1 "A web UI for Docker Compose stacks", lead, "Install DOME" primary button to `/install/`. |
+| 2 | `AppFrame` | n/a | `compose-editor.jpg` with a one-line caption. |
+| 3 | `PageSection` | `#edit-deploy` | Create, edit, deploy, bring down and delete stacks; command palette actions. |
+| 4 | `PageSection` | `#stack-contents` | Topology grouped by stack, containers table, volume details. |
+| 5 | `AppFrame` | n/a | `topology.jpg` with a one-line caption. |
+| 6 | `PageSection` | `#compose-files` | Where the Socket writes Compose files, `DOME_COMPOSE_ROOT`, link to `/install/#configuration`. |
+| 7 | `PageSection` | `#image-updates` | The update icon and which images are checked. |
+| 8 | `PageSection` | `#limits` | Read-only stacks, topology and loading limits, link to `/multi-host/`. |
+
+**Error page (`/404.html`, served for unknown URLs, `noindex`, not in the sitemap):** `src/pages/NotFound.vue`. Eyebrow `// 404`, H1 "Page not found.", one line, "Back to home" primary button to `/`.
 
 ## Copy voice
 **Do**
@@ -39,7 +82,7 @@ The page reads like a DOME session. Same dark tokens, same fonts, same logo as t
 **Don't**
 - No em dashes anywhere (copy, alt text, docs).
 - No "revolutionary", "seamless", "powerful", "next-gen", "effortless".
-- No competitor names.
+- Competitor names may appear briefly in body copy. Never claim or imply differences. Never use them in titles or meta descriptions.
 - No invented features, metrics, testimonials or star counts.
 - Nothing that contradicts the Limits list.
 
@@ -84,6 +127,9 @@ The page reads like a DOME session. Same dark tokens, same fonts, same logo as t
 - Each Socket only talks to the Docker Engine on its own host, through the local Unix socket.
 - The Server pairs with each Socket using the Socket's key and pins the Socket's certificate.
 
+**Install: prerequisites**
+- [Docker Engine](https://docs.docker.com/engine/) with Docker Compose v2.
+
 **Install: published images (verbatim)**
 1. Download `docker-compose.yml` or clone the repository.
 2. `docker compose up -d`
@@ -93,6 +139,7 @@ The page reads like a DOME session. Same dark tokens, same fonts, same logo as t
 6. DOME pairs with the Socket and the host status turns green.
 - Update: `docker compose pull`, then `docker compose up -d`.
 - More hosts: run a Socket on every Docker host (the `socket` service from `docker-compose.yml`); the Server must reach it over HTTPS.
+- Add each Socket with **Add host**, using a unique name, its `https://` address and the key from its logs.
 
 **Install: from source (verbatim)**
 ```
@@ -102,12 +149,51 @@ docker compose -f dev.docker-compose.yml up --build -d
 ```
 Then follow steps 3 to 5 above.
 
+**Image tags and version pinning**
+- The images (`ghcr.io/dome-works/server`, `ghcr.io/dome-works/socket`, `ghcr.io/dome-works/client`) are tagged `latest`, `MAJOR`, `MAJOR.MINOR` and the exact version.
+- Pre-releases get only their exact version tag.
+- To pin a version, replace `latest` in all three images with the same version.
+
+**Configuration (environment variables, for example in your Compose file)**
+| Component | Variable | Default | Purpose |
+|---|---|---|---|
+| Server | `ConnectionStrings__Dome` | `Data Source=/var/lib/dome/dome.db` | SQLite database location |
+| Server | `DOME_RESET_ADMIN` | Unset | `true` deletes the admin account at startup |
+| Socket | `DOME_SOCKET_KEY` | Unset (generated) | Set your own Socket key |
+| Socket | `Socket__CertificateDirectory` | `/var/lib/dome-socket` | Where the Socket keeps its key and certificate |
+| Socket | `Docker__Endpoint` | `unix:///var/run/docker.sock` | Docker Engine socket |
+| Socket | `Docker__Compose__WorkingRoot` | `/var/lib/dome/compose` | Where the Socket writes stack Compose files |
+| Compose host | `DOCKER_SOCKET_PATH` | `/var/run/docker.sock` | Docker socket on the host, mounted into the Socket |
+| Compose host | `DOME_COMPOSE_ROOT` | `/var/lib/dome/compose` | Host folder for stack Compose files. Must be the same path inside and outside the container so bind mounts in stacks resolve. |
+
+**Data and backups**
+- The Server stores its data in SQLite in the `dome-data` volume, at `/var/lib/dome/dome.db`. The volume survives updates.
+- `docker-compose.yml` keeps two more things outside `dome-data`, on every Docker host: the `socket-data` volume (the Socket's key and certificate) and the `DOME_COMPOSE_ROOT` folder (stack Compose files).
+- `docker compose down -v` deletes both volumes, so do not use `-v` unless you want to start over.
+- Full backup: stop the Server and copy `dome-data`; on every host, stop the Socket and copy `socket-data` and the Compose folder. Copying only `dome-data` is a database backup.
+
+**Reset the admin password** (Sockets, stacks and settings are kept)
+1. Add `DOME_RESET_ADMIN: "true"` to the Server's `environment`.
+2. Run `docker compose up -d`.
+3. Open DOME and create the admin account again.
+4. Remove `DOME_RESET_ADMIN`.
+5. Run `docker compose up -d` again.
+- Warning: "Do not skip steps 4 and 5. While the variable is set, every restart deletes the admin account."
+
+**Troubleshooting**
+| Problem | What to check |
+|---|---|
+| Host is unreachable | The Socket is running and the address is reachable from the Server. Inside Docker, use `https://socket:8080`, not `localhost`. Check firewalls between hosts. |
+| Needs pairing or key rejected | Enter the key from the Socket's logs with **Change key** in the host's Settings tab. Server and Socket must run the same DOME version. |
+| Certificate changed | The Socket's `socket-data` volume was recreated. Use **Change key** with the new key from its logs. |
+| No containers listed | Docker is running and `/var/run/docker.sock` is mounted into the Socket and readable. |
+
 **Security**
 - One admin account, created at onboarding on first visit. Finish onboarding right after installing.
 - Sessions are HttpOnly cookies valid for 7 days of use; logging out ends every session on all devices.
 - Login attempts are limited to 5 per minute per client address.
 - Sockets only accept requests with their key. The Server pins each Socket's self-signed certificate on pairing and refuses a different one.
-- The Client serves plain HTTP; put a TLS reverse proxy (for example Caddy or Traefik) in front of port 5200.
+- The Client serves plain HTTP; put a TLS reverse proxy (for example Caddy or Traefik) in front of port 5200. When it sends `X-Forwarded-Proto: https`, the session cookie is marked `Secure`.
 
 **Telemetry (DOME app):** off by default, chosen during onboarding, changeable in Settings. When on, the Server sends one anonymous `instance_heartbeat` at startup and every 24 hours with Socket and stack counts. Never names, addresses, Compose files, container, image or host names, page views or clicks.
 
@@ -160,10 +246,10 @@ Old media (`brag.mp4`, `hero-poster.jpg`, `sockets.jpg`, `exited-panel.jpg`, `di
 | keep | `$pageview`, `$pageleave` | auto |
 | keep | `section_viewed` | `section` (observes `[data-track-view]`) |
 | keep | `scroll_depth` | `percent` 25/50/75/100 |
-| keep | `nav_clicked` | `target` |
-| keep | `cta_clicked` | `cta`, `location` (section id, `footer` or `page`), `destination` (in-page anchor, URL hash such as `getting-started`, `repo` for the DOME repo, else `external`) |
+| keep | `nav_clicked` | `target` (in-page anchor, or a page path such as `/install/`; `/` for the brand link) |
+| keep | `cta_clicked` | `cta`, `location` (section id, `footer` or `page`), `destination` (in-page anchor, page path such as `/install/`, URL hash such as `getting-started`, `repo` for the DOME repo, else `external`) |
 | keep | `outbound_clicked` | `url_host`, `path` |
-| change | `install_command_copied` | `step`, `method`, `success` (clipboard write worked) |
+| change | `install_command_copied` | `step`, `method` (`published`, `source`, `guide` for the commands of the `/install/` page, or `multi-host` for those of the `/multi-host/` page), `success` (clipboard write worked) |
 | add | `tour_tab_selected` | `tab` |
 | add | `install_tab_selected` | `method` |
 | add (if frames zoom) | `screenshot_zoomed` | `shot` |
@@ -171,4 +257,4 @@ Old media (`brag.mp4`, `hero-poster.jpg`, `sockets.jpg`, `exited-panel.jpg`, `di
 | remove | `hero_video_played`, `hero_video_progress`, `hero_video_unmuted`, `showcase_row_viewed` | |
 
 ## Out of scope
-GSAP or other animation libraries beyond `motion`, a light mode, a live demo, a hero video, GitHub star counts, competitor tables, i18n, extra pages.
+GSAP or other animation libraries beyond `motion`, a light mode, a live demo, a hero video, GitHub star counts, competitor tables, i18n.

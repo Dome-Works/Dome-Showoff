@@ -15,7 +15,7 @@ import AppFrame from '../ui/AppFrame.vue'
           hosts from one place.
         </p>
         <div class="ctas">
-          <a class="btn primary" href="#install">Get started</a>
+          <a class="btn primary" href="/install/">Get started</a>
           <a class="btn secondary" :href="REPO_URL">View on GitHub</a>
         </div>
       </div>
@@ -58,32 +58,6 @@ import AppFrame from '../ui/AppFrame.vue'
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-3);
-}
-.btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 var(--space-5);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color var(--dur-fast) var(--ease-out);
-}
-.primary {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: var(--on-primary);
-}
-.primary:hover {
-  background: color-mix(in srgb, var(--primary) 85%, var(--text));
-}
-.secondary {
-  background: var(--secondary);
-  color: var(--text);
-}
-.secondary:hover {
-  background: var(--muted);
 }
 .shot {
   position: relative;

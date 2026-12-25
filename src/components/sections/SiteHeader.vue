@@ -4,10 +4,10 @@ import { REPO_URL, VERSION } from '../../site'
 import { fade } from '../../motion'
 
 const links = [
-  { href: '#tour', label: 'Tour' },
-  { href: '#features', label: 'Features' },
-  { href: '#architecture', label: 'Architecture' },
-  { href: '#install', label: 'Install' },
+  { href: '/#tour', label: 'Tour' },
+  { href: '/#features', label: 'Features' },
+  { href: '/#architecture', label: 'Architecture' },
+  { href: '/install/', label: 'Install' },
 ]
 
 const open = ref(false)
@@ -39,7 +39,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
   <header class="nav">
     <a class="skip" href="#main">Skip to content</a>
     <div class="container bar">
-      <a class="brand" href="#" aria-label="DOME, back to top">
+      <a class="brand" href="/#" aria-label="DOME home">
         <svg viewBox="0 0 24 24" width="28" height="28" fill="none" aria-hidden="true">
           <rect width="24" height="24" rx="5" fill="var(--bg)" />
           <g stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

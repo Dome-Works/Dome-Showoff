@@ -5,6 +5,7 @@ import { useTabs } from '../../tabs'
 import { track } from '../../analytics'
 import { REPO_URL } from '../../site'
 import CodeBlock from '../ui/CodeBlock.vue'
+import InstallNotices from '../ui/InstallNotices.vue'
 
 // `html` holds static copy from DESIGN.md only (inline code and links), never user input.
 type Step = { id: string; html: string; cmd?: string[]; after?: string; host?: boolean }
@@ -68,23 +69,13 @@ onMounted(() => {
   <section id="install" class="install" data-track-view>
     <div class="container">
       <div ref="head" class="head">
-        <p class="eyebrow">// 05 · install</p>
-        <h2>Get started with Docker Compose.</h2>
+        <p class="eyebrow">// setup</p>
+        <h2>Start DOME and add your first host.</h2>
         <p class="sub">Run the published images, or build DOME from source.</p>
       </div>
 
       <div ref="body">
-        <div class="notices">
-          <p class="notice">
-            <strong>Pre-1.0:</strong> DOME is in active development and is not production-ready before version 1.0.
-            Breaking changes can occur between releases.
-          </p>
-          <p class="notice caution">
-            <strong>Caution:</strong> The DOME Socket has privileged access to the Docker Engine. Run DOME on a trusted
-            homelab or private network. Do not expose the Server, Socket or Client to the internet without extra access
-            controls.
-          </p>
-        </div>
+        <InstallNotices />
 
         <div class="tablist" role="tablist" aria-label="Install method" @keydown="onKey">
           <button
@@ -143,8 +134,8 @@ onMounted(() => {
 
         <div class="more">
           <p>
-            More hosts: run a Socket on every Docker host (the <code>socket</code> service from
-            <code>docker-compose.yml</code>); the Server must reach it over HTTPS.
+            <a href="/multi-host/#add-host">More hosts</a>: run a Socket on every Docker host (the
+            <code>socket</code> service from <code>docker-compose.yml</code>); the Server must reach it over HTTPS.
           </p>
           <a class="guide" :href="`${REPO_URL}#getting-started`">Full guide on GitHub</a>
         </div>
@@ -165,22 +156,6 @@ onMounted(() => {
 }
 .sub {
   color: var(--text-muted);
-}
-.notices {
-  display: grid;
-  gap: var(--space-3);
-  max-width: 48rem;
-  margin-bottom: var(--space-5);
-}
-.notice {
-  padding: var(--space-3) var(--space-4);
-  background: var(--surface);
-  border: 1px solid var(--status-paused);
-  border-radius: var(--radius-sm);
-  font-size: var(--fs-small);
-}
-.caution {
-  border-color: var(--status-error);
 }
 .tablist {
   display: flex;

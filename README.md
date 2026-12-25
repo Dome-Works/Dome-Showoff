@@ -2,7 +2,7 @@
 
 Marketing page for [DOME](https://github.com/Dome-Works/DOME), the self-hosted Docker manager, live at https://dome-works.nl.
 
-Stack: Vite + Vue 3 + TypeScript. Single page, no router, no CSS framework.
+Stack: Vite + Vue 3 + TypeScript. A few static pages at most, no router, no CSS framework.
 
 ## Commands
 

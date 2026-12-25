@@ -73,9 +73,13 @@ Flat: borders define surfaces, no card shadows, no hover lifts. One shadow for t
 |---|---|
 | `src/motion.ts` | `reveal(el, opts?)` and `revealStagger(container, selector)` via `inView`; `fade(el)` for tab panels and nav. No-op under reduced motion. Replaces `src/directives/reveal.ts`. |
 | `src/tabs.ts` | `useTabs(prefix, ids, onSelect)`: active tab, arrow/Home/End keys and panel fade for `Tour.vue` and `Install.vue`. |
+| `src/styles/base.css` `.btn` | Shared button: `.btn.primary` (CTA) and `.btn.secondary`, 44px min height, `--radius-sm`. Used by `Hero.vue` and the content and error pages. |
 | `ui/AppFrame.vue` | Props `src`, `alt`, `width`, `height`, `eager?`, `glow?`, `ratio?` (visible aspect ratio, crops from the top). Plain app-window frame (`--surface` bar, `--border`, `--radius-md`). Always sets `width`/`height`; `loading="lazy"` unless `eager`. Optional glow. |
 | `ui/TerminalCard.vue` | Props `title`, `lines: { text: string; kind?: 'prompt' \| 'out' \| 'dim' }[]`. Mono, `--surface` body, `$` in `--status-running` on prompt lines, blinking cursor. |
-| `ui/CodeBlock.vue` | Props `lines: string[]`, `prompt?`. Mono block, keyboard-scrollable labelled region, with a copy button; copies without the `$` prompt; emits `copied` with `{ success }`. `Install.vue` turns that into `install_command_copied`. |
+| `ui/CodeBlock.vue` | Props `lines: string[]`, `prompt?`. Mono block, keyboard-scrollable labelled region, with a copy button; copies without the `$` prompt; emits `copied` with `{ success }`. The parent turns that into `install_command_copied`. |
+| `ui/InstallNotices.vue` | The pre-1.0 and caution notices, shared by `GetStarted.vue` and `Install.vue`. |
+| `ui/PageIntro.vue` | Props `eyebrow`, `title`. Top of a content page: `.container`, eyebrow, the page's only `h1`, then a default slot for the lead and optional `.btn`s. Left aligned. |
+| `ui/PageSection.vue` | Props `id`, `title`. `<section data-track-view>` with `.container`, an `h2` and a default slot. Prose is capped at 48rem, `.table-wrap` may reach 64rem. Styles slotted lists, inline code and tables; put a table in `<div class="table-wrap">` with a `data-label` on each `td`, its rows stack below 960px. No reveal. |
 
 ### Sections (`src/components/sections/`)
 | File | Contract |
@@ -86,7 +90,8 @@ Flat: borders define surfaces, no card shadows, no hover lifts. One shadow for t
 | `Tour.vue` | `role=tablist`, roving `tabindex`, arrow/Home/End keys, one `AppFrame` per tab, cross-fade via `src/motion.ts`. |
 | `Features.vue` | 12 tiles, inline Lucide SVG paths, staggered reveal. |
 | `Architecture.vue` | Inline SVG with token colours, flowing edges, bullets, mono stack tags. |
-| `Install.vue` | Pre-1.0 and caution notices, two tabs (same tablist pattern), `CodeBlock`s, GitHub guide link. |
-| `SiteFooter.vue` | License, repo links, author. |
+| `GetStarted.vue` | Home page install teaser: `InstallNotices`, one `CodeBlock`, button to `/install/`. |
+| `Install.vue` | Full steps, used by `/install/`. `InstallNotices`, two tabs (same tablist pattern), `CodeBlock`s, "More hosts" and GitHub guide links. |
+| `SiteFooter.vue` | "Guides" nav (`/install/`, `/multi-host/`, `/compose/`) and "Project links" nav (repo links), license and author. Both navs are wrapped in `.links`. |
 
 Sections that should fire `section_viewed` carry `id` and `data-track-view`.

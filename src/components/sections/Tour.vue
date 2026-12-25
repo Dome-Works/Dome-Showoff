@@ -5,7 +5,17 @@ import { useTabs } from '../../tabs'
 import { track } from '../../analytics'
 import AppFrame from '../ui/AppFrame.vue'
 
-const tabs = [
+type TourTab = {
+  id: string
+  label: string
+  title: string
+  text: string
+  src: string
+  alt: string
+  link?: { href: string; label: string }
+}
+
+const tabs: TourTab[] = [
   {
     id: 'topology',
     label: 'Topology',
@@ -29,6 +39,7 @@ const tabs = [
     text: 'Create, edit and deploy Compose stacks in a built-in editor. Bring down and delete stacks. Stacks found on the host but not made in DOME are read-only.',
     src: '/media/compose-editor.jpg',
     alt: 'DOME Stacks tab for the host nas with the Edit compose file dialog open on the monitoring stack, showing its uptime-kuma and ntfy services in a dark code editor.',
+    link: { href: '/compose/', label: 'Edit and deploy Compose stacks in the browser' },
   },
   {
     id: 'command-palette',
@@ -104,6 +115,7 @@ onMounted(() => {
             <div class="copy">
               <h3>{{ t.title }}</h3>
               <p>{{ t.text }}</p>
+              <a v-if="t.link" class="guide" :href="t.link.href">{{ t.link.label }}</a>
             </div>
             <AppFrame :src="t.src" :alt="t.alt" :width="1600" :height="850" />
           </div>
@@ -198,5 +210,13 @@ onMounted(() => {
 }
 .copy p {
   color: var(--text-muted);
+}
+.guide {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
 }
 </style>
