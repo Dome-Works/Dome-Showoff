@@ -45,12 +45,24 @@ The page reads like a DOME session. Same dark tokens, same fonts, same logo as t
 | 8 | `PageSection` | `#https` | TLS reverse proxy, `X-Forwarded-Proto`, no internet exposure. |
 | 9 | `PageSection` | `#limits` | Limits that matter when installing. |
 
+**Multi-host (`/multi-host/`, `src/pages/MultiHost.vue`)**
+
+| # | Part | Anchor | Content |
+|---|---|---|---|
+| 1 | `PageIntro` | n/a | Eyebrow `// multi-host`, H1 "Manage Docker on multiple hosts", lead, one sentence for people looking for an alternative, "Install DOME" primary button to `/install/`. |
+| 2 | `AppFrame` | n/a | `overview.jpg` with a one-line caption. |
+| 3 | `PageSection` | `#sockets` | What the Socket, Server and Client do and how they connect. |
+| 4 | `PageSection` | `#add-host` | Numbered steps: run a Socket, get its key, **Add host**. |
+| 5 | `AppFrame` | n/a | `hosts.jpg` with a one-line caption. |
+| 6 | `PageSection` | `#overview` | Overview cards, host status, per-host tabs, command palette. |
+| 7 | `PageSection` | `#troubleshooting` | The troubleshooting facts, one H3 per problem. |
+| 8 | `PageSection` | `#limits` | Limits that matter with multiple hosts. |
+
 **Error page (`/404.html`, served for unknown URLs, `noindex`, not in the sitemap):** `src/pages/NotFound.vue`. Eyebrow `// 404`, H1 "Page not found.", one line, "Back to home" primary button to `/`.
 
 **Planned pages (not built yet)**
 | Path | Content |
 |---|---|
-| `/multi-host/` | Managing Docker on multiple hosts. |
 | `/compose/` | Editing and deploying Compose stacks in a web UI. |
 
 ## Copy voice
@@ -229,7 +241,7 @@ Old media (`brag.mp4`, `hero-poster.jpg`, `sockets.jpg`, `exited-panel.jpg`, `di
 | keep | `nav_clicked` | `target` (in-page anchor, or a page path such as `/install/`; `/` for the brand link) |
 | keep | `cta_clicked` | `cta`, `location` (section id, `footer` or `page`), `destination` (in-page anchor, page path such as `/install/`, URL hash such as `getting-started`, `repo` for the DOME repo, else `external`) |
 | keep | `outbound_clicked` | `url_host`, `path` |
-| change | `install_command_copied` | `step`, `method` (`published`, `source`, or `guide` for the commands of the `/install/` page), `success` (clipboard write worked) |
+| change | `install_command_copied` | `step`, `method` (`published`, `source`, `guide` for the commands of the `/install/` page, or `multi-host` for those of the `/multi-host/` page), `success` (clipboard write worked) |
 | add | `tour_tab_selected` | `tab` |
 | add | `install_tab_selected` | `method` |
 | add (if frames zoom) | `screenshot_zoomed` | `shot` |

@@ -1,6 +1,7 @@
 import type { Component } from 'vue'
 import Home from './pages/Home.vue'
 import InstallGuide from './pages/InstallGuide.vue'
+import MultiHost from './pages/MultiHost.vue'
 import NotFound from './pages/NotFound.vue'
 
 export type Page = { path: string; title: string; description: string; component: Component; preload?: string }
@@ -20,6 +21,13 @@ export const pages: Page[] = [
     description:
       'Install DOME with Docker Compose, pin a version, set environment variables, back up your data and reset the admin password.',
     component: InstallGuide,
+  },
+  {
+    path: '/multi-host/',
+    title: 'Manage Docker on multiple hosts with DOME',
+    description:
+      'Manage Docker containers and Compose stacks on multiple hosts from one web interface. Run a Socket on each host and add it in DOME.',
+    component: MultiHost,
   },
 ]
 
