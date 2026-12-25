@@ -13,5 +13,5 @@ import Install from '../components/sections/Install.vue'
   <Tour />
   <Features />
   <Architecture />
-  <Install />
+  <Install guide />
 </template>

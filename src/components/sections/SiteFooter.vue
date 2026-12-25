@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { REPO_URL } from '../../site'
 
+const guides = [
+  { href: '/install/', label: 'Install guide' },
+  { href: '/multi-host/', label: 'Multiple hosts' },
+  { href: '/compose/', label: 'Compose stacks' },
+]
 const links = [
   { href: `${REPO_URL}/releases`, label: 'Releases' },
   { href: `${REPO_URL}/blob/main/CHANGELOG.md`, label: 'Changelog' },
@@ -14,9 +19,14 @@ const links = [
   <footer>
     <div class="container row">
       <p class="license">DOME · GPL-3.0</p>
-      <nav aria-label="Project links">
-        <a v-for="l in links" :key="l.label" :href="l.href">{{ l.label }}</a>
-      </nav>
+      <div class="links">
+        <nav aria-label="Guides">
+          <a v-for="l in guides" :key="l.label" :href="l.href">{{ l.label }}</a>
+        </nav>
+        <nav aria-label="Project links">
+          <a v-for="l in links" :key="l.label" :href="l.href">{{ l.label }}</a>
+        </nav>
+      </div>
       <p class="author">Made by <a href="https://github.com/MathijsNabbe">MathijsNabbe</a></p>
     </div>
   </footer>
@@ -39,6 +49,11 @@ footer {
 }
 .license {
   font-family: var(--font-mono);
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-6);
 }
 nav {
   display: flex;

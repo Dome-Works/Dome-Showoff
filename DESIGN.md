@@ -24,12 +24,12 @@ The page reads like a DOME session. Same dark tokens, same fonts, same logo as t
 |---|---|---|---|
 | 1 | `SiteHeader.vue` | n/a | Logo (inline SVG) + "DOME"; brand link to `/#`; home section links (`/#tour` etc.) Tour · Features · Architecture · Install; `v{VERSION} preview` chip; `Ctrl K` hint chip; GitHub button. Collapses on mobile. |
 | 2 | `Hero.vue` | n/a | H1 "Your entire Docker infrastructure, under one roof."; sub = the About line; CTAs "Get started" (`#install`) and "View on GitHub". Large Overview or Topology shot in `AppFrame` with a subtle primary glow. |
-| 3 | `Problem.vue` | `#problem` | H2 "Stop SSH-ing into every host." Three `TerminalCard`s (`ssh nas`, `ssh local`, `ssh edge-pi`, `docker ps` output using the fictional container names from the shots) next to the Overview shot. |
-| 4 | `Tour.vue` | `#tour` | Tabs, one real shot each: Topology · Containers · Stacks (Compose editor) · Command palette (Ctrl+K) · Hosts. `role=tablist`, arrow keys. |
+| 3 | `Problem.vue` | `#problem` | H2 "Stop SSH-ing into every host." Three `TerminalCard`s (`ssh nas`, `ssh local`, `ssh edge-pi`, `docker ps` output using the fictional container names from the shots) next to the Overview shot and its caption, then a link "Manage Docker on multiple hosts" to `/multi-host/`. |
+| 4 | `Tour.vue` | `#tour` | Tabs, one real shot each: Topology · Containers · Stacks (Compose editor) · Command palette (Ctrl+K) · Hosts. `role=tablist`, arrow keys. The Stacks tab shows a link "Edit and deploy Compose stacks in the browser" to `/compose/` under its text. |
 | 5 | `Features.vue` | `#features` | Spec grid of the 12 features below, inline SVG icons (Lucide paths, no library). |
 | 6 | `Architecture.vue` | `#architecture` | Inline SVG of the README diagram (Browser → Client → Server API → SQLite; Server → "HTTPS + key" → Socket A/B → Docker Engine A/B), edges animate unless reduced motion. The 4 architecture bullets. Tech stack as mono tags. |
-| 7 | `Install.vue` | `#install` | Both warnings (below), then tabs "Published images" and "From source", commands verbatim (below). `CodeBlock` with copy button (`$` not copied). Link "Full guide on GitHub" → `{REPO_URL}#getting-started`. |
-| 8 | `SiteFooter.vue` | n/a | GPL-3.0; links Releases · Changelog · Discussions · Issues · Security; "Made by MathijsNabbe". |
+| 7 | `Install.vue` | `#install` | Both warnings (below), then tabs "Published images" and "From source", commands verbatim (below). `CodeBlock` with copy button (`$` not copied). The "More hosts" text links to `/multi-host/#add-host`. Optional `guide` prop (Home passes it, `/install/` does not): link "Install guide: configuration, backups and updates" → `/install/`, above the link "Full guide on GitHub" → `{REPO_URL}#getting-started`. |
+| 8 | `SiteFooter.vue` | n/a | GPL-3.0; a "Guides" nav: Install guide `/install/` · Multiple hosts `/multi-host/` · Compose stacks `/compose/`; a "Project links" nav: Releases · Changelog · Discussions · Issues · Security; "Made by MathijsNabbe". |
 
 **Install guide (`/install/`, `src/pages/InstallGuide.vue`)**
 

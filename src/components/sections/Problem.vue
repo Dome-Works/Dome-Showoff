@@ -74,6 +74,7 @@ onMounted(() => {
           A card per host with its status, running containers and available image updates. Hosts that need attention
           come first.
         </p>
+        <a class="guide" href="/multi-host/">Manage Docker on multiple hosts</a>
       </div>
     </div>
   </section>
@@ -111,6 +112,14 @@ onMounted(() => {
 .caption {
   margin-top: var(--space-4);
   max-width: 44rem;
+  font-size: var(--fs-small);
+}
+.guide {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
   font-size: var(--fs-small);
 }
 </style>

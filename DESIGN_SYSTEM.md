@@ -89,7 +89,7 @@ Flat: borders define surfaces, no card shadows, no hover lifts. One shadow for t
 | `Tour.vue` | `role=tablist`, roving `tabindex`, arrow/Home/End keys, one `AppFrame` per tab, cross-fade via `src/motion.ts`. |
 | `Features.vue` | 12 tiles, inline Lucide SVG paths, staggered reveal. |
 | `Architecture.vue` | Inline SVG with token colours, flowing edges, bullets, mono stack tags. |
-| `Install.vue` | Optional props `eyebrow`, `heading` (defaults are the home texts). Pre-1.0 and caution notices, two tabs (same tablist pattern), `CodeBlock`s, GitHub guide link. |
-| `SiteFooter.vue` | License, repo links, author. |
+| `Install.vue` | Optional props `eyebrow`, `heading`, `guide` (boolean, default `false`; defaults are the home texts). Pre-1.0 and caution notices, two tabs (same tablist pattern), `CodeBlock`s, optional install guide link (`guide`), GitHub guide link, "More hosts" link to `/multi-host/#add-host`. Links use the `.guide` style (mono, `--fs-small`, 44px min height). |
+| `SiteFooter.vue` | "Guides" nav (`/install/`, `/multi-host/`, `/compose/`) and "Project links" nav (repo links), license and author. Both navs are wrapped in `.links`. |
 
 Sections that should fire `section_viewed` carry `id` and `data-track-view`.

@@ -9,10 +9,11 @@ import CodeBlock from '../ui/CodeBlock.vue'
 // `html` holds static copy from DESIGN.md only (inline code and links), never user input.
 type Step = { id: string; html: string; cmd?: string[]; after?: string; host?: boolean }
 
-// The defaults are the home page texts.
-withDefaults(defineProps<{ eyebrow?: string; heading?: string }>(), {
+// The defaults are the home page texts. `guide` adds a link to the install guide.
+withDefaults(defineProps<{ eyebrow?: string; heading?: string; guide?: boolean }>(), {
   eyebrow: '// 05 · install',
   heading: 'Get started with Docker Compose.',
+  guide: false,
 })
 
 const published: Step[] = [
@@ -149,9 +150,10 @@ onMounted(() => {
 
         <div class="more">
           <p>
-            More hosts: run a Socket on every Docker host (the <code>socket</code> service from
-            <code>docker-compose.yml</code>); the Server must reach it over HTTPS.
+            <a href="/multi-host/#add-host">More hosts</a>: run a Socket on every Docker host (the
+            <code>socket</code> service from <code>docker-compose.yml</code>); the Server must reach it over HTTPS.
           </p>
+          <a v-if="guide" class="guide" href="/install/">Install guide: configuration, backups and updates</a>
           <a class="guide" :href="`${REPO_URL}#getting-started`">Full guide on GitHub</a>
         </div>
       </div>
