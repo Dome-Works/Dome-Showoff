@@ -58,12 +58,20 @@ The page reads like a DOME session. Same dark tokens, same fonts, same logo as t
 | 7 | `PageSection` | `#troubleshooting` | The troubleshooting facts, one H3 per problem. |
 | 8 | `PageSection` | `#limits` | Limits that matter with multiple hosts. |
 
-**Error page (`/404.html`, served for unknown URLs, `noindex`, not in the sitemap):** `src/pages/NotFound.vue`. Eyebrow `// 404`, H1 "Page not found.", one line, "Back to home" primary button to `/`.
+**Compose (`/compose/`, `src/pages/Compose.vue`)**
 
-**Planned pages (not built yet)**
-| Path | Content |
-|---|---|
-| `/compose/` | Editing and deploying Compose stacks in a web UI. |
+| # | Part | Anchor | Content |
+|---|---|---|---|
+| 1 | `PageIntro` | n/a | Eyebrow `// compose`, H1 "A web UI for Docker Compose stacks", lead, "Install DOME" primary button to `/install/`. |
+| 2 | `AppFrame` | n/a | `compose-editor.jpg` with a one-line caption. |
+| 3 | `PageSection` | `#edit-deploy` | Create, edit, deploy, bring down and delete stacks; command palette actions. |
+| 4 | `PageSection` | `#stack-contents` | Topology grouped by stack, containers table, volume details. |
+| 5 | `AppFrame` | n/a | `topology.jpg` with a one-line caption. |
+| 6 | `PageSection` | `#compose-files` | Where the Socket writes Compose files, `DOME_COMPOSE_ROOT`, link to `/install/#configuration`. |
+| 7 | `PageSection` | `#image-updates` | The update icon and which images are checked. |
+| 8 | `PageSection` | `#limits` | Read-only stacks, topology and loading limits, link to `/multi-host/`. |
+
+**Error page (`/404.html`, served for unknown URLs, `noindex`, not in the sitemap):** `src/pages/NotFound.vue`. Eyebrow `// 404`, H1 "Page not found.", one line, "Back to home" primary button to `/`.
 
 ## Copy voice
 **Do**

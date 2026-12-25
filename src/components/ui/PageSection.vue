@@ -16,6 +16,7 @@ defineProps<{ id: string; title: string }>()
 <style scoped>
 .page-section {
   padding-block: var(--space-7);
+  scroll-margin-top: var(--space-6); /* anchor links: keep the heading clear of the sticky header */
 }
 /* minmax(0, 1fr): code blocks and tables scroll inside themselves, never the page */
 .body {

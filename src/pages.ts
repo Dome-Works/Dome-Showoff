@@ -1,4 +1,5 @@
 import type { Component } from 'vue'
+import Compose from './pages/Compose.vue'
 import Home from './pages/Home.vue'
 import InstallGuide from './pages/InstallGuide.vue'
 import MultiHost from './pages/MultiHost.vue'
@@ -28,6 +29,13 @@ export const pages: Page[] = [
     description:
       'Manage Docker containers and Compose stacks on multiple hosts from one web interface. Run a Socket on each host and add it in DOME.',
     component: MultiHost,
+  },
+  {
+    path: '/compose/',
+    title: 'Docker Compose web UI: edit and deploy stacks | DOME',
+    description:
+      'A self-hosted web UI for Docker Compose. Create, edit and deploy stacks in the browser, on any Docker host connected to DOME.',
+    component: Compose,
   },
 ]
 
