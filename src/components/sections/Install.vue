@@ -9,6 +9,12 @@ import CodeBlock from '../ui/CodeBlock.vue'
 // `html` holds static copy from DESIGN.md only (inline code and links), never user input.
 type Step = { id: string; html: string; cmd?: string[]; after?: string; host?: boolean }
 
+// The defaults are the home page texts.
+withDefaults(defineProps<{ eyebrow?: string; heading?: string }>(), {
+  eyebrow: '// 05 · install',
+  heading: 'Get started with Docker Compose.',
+})
+
 const published: Step[] = [
   {
     id: 'download',
@@ -68,8 +74,8 @@ onMounted(() => {
   <section id="install" class="install" data-track-view>
     <div class="container">
       <div ref="head" class="head">
-        <p class="eyebrow">// 05 · install</p>
-        <h2>Get started with Docker Compose.</h2>
+        <p class="eyebrow">{{ eyebrow }}</p>
+        <h2>{{ heading }}</h2>
         <p class="sub">Run the published images, or build DOME from source.</p>
       </div>
 

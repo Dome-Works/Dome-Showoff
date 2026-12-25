@@ -31,12 +31,25 @@ The page reads like a DOME session. Same dark tokens, same fonts, same logo as t
 | 7 | `Install.vue` | `#install` | Both warnings (below), then tabs "Published images" and "From source", commands verbatim (below). `CodeBlock` with copy button (`$` not copied). Link "Full guide on GitHub" → `{REPO_URL}#getting-started`. |
 | 8 | `SiteFooter.vue` | n/a | GPL-3.0; links Releases · Changelog · Discussions · Issues · Security; "Made by MathijsNabbe". |
 
+**Install guide (`/install/`, `src/pages/InstallGuide.vue`)**
+
+| # | Part | Anchor | Content |
+|---|---|---|---|
+| 1 | `PageIntro` | n/a | Eyebrow `// install guide`, H1 "Install DOME with Docker Compose", lead with prerequisite and platforms. |
+| 2 | `Install.vue` | `#install` | The home section with eyebrow `// setup` and heading "Start DOME and add your first host." |
+| 3 | `AppFrame` | n/a | `hosts.jpg` with a one-line caption. |
+| 4 | `PageSection` | `#pin-version` | Image tags; replace `latest` in all three images. |
+| 5 | `PageSection` | `#configuration` | Environment variables table; `DOME_COMPOSE_ROOT` note. |
+| 6 | `PageSection` | `#backups` | `dome-data` volume, how to back up, `down -v` warning. |
+| 7 | `PageSection` | `#reset-password` | The 5 steps and the warning. |
+| 8 | `PageSection` | `#https` | TLS reverse proxy, `X-Forwarded-Proto`, no internet exposure. |
+| 9 | `PageSection` | `#limits` | Limits that matter when installing. |
+
 **Error page (`/404.html`, served for unknown URLs, `noindex`, not in the sitemap):** `src/pages/NotFound.vue`. Eyebrow `// 404`, H1 "Page not found.", one line, "Back to home" primary button to `/`.
 
 **Planned pages (not built yet)**
 | Path | Content |
 |---|---|
-| `/install/` | Installing, configuring and maintaining DOME. |
 | `/multi-host/` | Managing Docker on multiple hosts. |
 | `/compose/` | Editing and deploying Compose stacks in a web UI. |
 
@@ -216,7 +229,7 @@ Old media (`brag.mp4`, `hero-poster.jpg`, `sockets.jpg`, `exited-panel.jpg`, `di
 | keep | `nav_clicked` | `target` (in-page anchor, or a page path such as `/install/`; `/` for the brand link) |
 | keep | `cta_clicked` | `cta`, `location` (section id, `footer` or `page`), `destination` (in-page anchor, page path such as `/install/`, URL hash such as `getting-started`, `repo` for the DOME repo, else `external`) |
 | keep | `outbound_clicked` | `url_host`, `path` |
-| change | `install_command_copied` | `step`, `method`, `success` (clipboard write worked) |
+| change | `install_command_copied` | `step`, `method` (`published`, `source`, or `guide` for the commands of the `/install/` page), `success` (clipboard write worked) |
 | add | `tour_tab_selected` | `tab` |
 | add | `install_tab_selected` | `method` |
 | add (if frames zoom) | `screenshot_zoomed` | `shot` |
