@@ -4,7 +4,7 @@ import Problem from '../components/sections/Problem.vue'
 import Tour from '../components/sections/Tour.vue'
 import Features from '../components/sections/Features.vue'
 import Architecture from '../components/sections/Architecture.vue'
-import Install from '../components/sections/Install.vue'
+import GetStarted from '../components/sections/GetStarted.vue'
 </script>
 
 <template>
@@ -13,5 +13,5 @@ import Install from '../components/sections/Install.vue'
   <Tour />
   <Features />
   <Architecture />
-  <Install guide />
+  <GetStarted />
 </template>

@@ -15,7 +15,7 @@ import AppFrame from '../ui/AppFrame.vue'
           hosts from one place.
         </p>
         <div class="ctas">
-          <a class="btn primary" href="#install">Get started</a>
+          <a class="btn primary" href="/install/">Get started</a>
           <a class="btn secondary" :href="REPO_URL">View on GitHub</a>
         </div>
       </div>

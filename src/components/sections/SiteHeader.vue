@@ -7,7 +7,7 @@ const links = [
   { href: '/#tour', label: 'Tour' },
   { href: '/#features', label: 'Features' },
   { href: '/#architecture', label: 'Architecture' },
-  { href: '/#install', label: 'Install' },
+  { href: '/install/', label: 'Install' },
 ]
 
 const open = ref(false)

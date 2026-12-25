@@ -34,7 +34,7 @@ function onCopied(success: boolean, step: string) {
     </p>
   </PageIntro>
 
-  <Install eyebrow="// setup" heading="Start DOME and add your first host." />
+  <Install />
 
   <div class="container">
     <AppFrame
@@ -126,15 +126,6 @@ function onCopied(success: boolean, step: string) {
       Do not put the Server, Socket or Client on the internet without extra access
       controls.
     </p>
-  </PageSection>
-
-  <PageSection id="limits" title="Known limits">
-    <ul>
-      <li>One admin account, with no roles or 2FA. Finish onboarding right after installing.</li>
-      <li>No built-in HTTPS for the Client.</li>
-      <li>No Windows hosts and no remote Docker Engines over <code>tcp://</code>.</li>
-      <li>Not production-ready before 1.0. Breaking changes can occur between releases.</li>
-    </ul>
   </PageSection>
 </template>
 

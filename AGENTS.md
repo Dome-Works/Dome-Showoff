@@ -19,8 +19,8 @@ npm run preview
 - `src/analytics.ts`: cookieless PostHog init (EU) and `track()`; events are listed under "Analytics (site)" in `DESIGN.md`. Never add cookies/storage or `identify`.
 - `src/motion.ts`: reveal, stagger and fade helpers on `motion` (vanilla API); no-op under reduced motion.
 - `src/tabs.ts`: `useTabs`, the tab switching and keyboard logic shared by Tour and Install.
-- `src/components/ui/{AppFrame,TerminalCard,CodeBlock,PageIntro,PageSection}.vue`
-- `src/components/sections/{SiteHeader,Hero,Problem,Tour,Features,Architecture,Install,SiteFooter}.vue`
+- `src/components/ui/{AppFrame,TerminalCard,CodeBlock,InstallNotices,PageIntro,PageSection}.vue`
+- `src/components/sections/{SiteHeader,Hero,Problem,Tour,Features,Architecture,GetStarted,Install,SiteFooter}.vue`
 - `src/pages.ts`: the page list (`path`, `title`, `description`, `component`, optional `preload`) and `notFound` (the 404 page, kept out of the list); page components live in `src/pages/` (`Home.vue`, `InstallGuide.vue`, `MultiHost.vue`, `Compose.vue`, `NotFound.vue`).
 - `src/App.vue` (header, the page in `<main>`, footer), `src/main.ts` (picks the page, hydrates), `src/entry-server.ts` (server render), `src/env.d.ts`
 - `scripts/prerender.mjs`: last build step; writes each page into `dist/`, filling the `<!--app-head-->` (title, description, canonical, OG/Twitter tags, preload) and `<!--app-html-->` markers of `index.html` from `src/pages.ts`, adds the home page's JSON-LD (WebSite, SoftwareApplication) to its head, and generates `dist/sitemap.xml` from the same list. Also writes `dist/404.html` from `notFound` (title, description and `noindex` only, no canonical, OG or JSON-LD; not in the sitemap). Fails on a missing marker or a duplicate title or description.
