@@ -64,9 +64,9 @@ function onClick(ev: MouseEvent) {
   const label = a.textContent?.trim().replace(/\s+/g, ' ')
   const url = new URL(a.href)
   if (url.origin === location.origin) {
-    const target = url.hash.slice(1)
-    if (target && where === 'nav') track('nav_clicked', { target })
-    else if (target) track('cta_clicked', { cta: label, location: where, destination: target })
+    const target = url.hash.slice(1) || url.pathname
+    if (where === 'nav') track('nav_clicked', { target })
+    else track('cta_clicked', { cta: label, location: where, destination: target })
     return
   }
   const repo = url.host === 'github.com' && url.pathname.startsWith('/Dome-Works/DOME')

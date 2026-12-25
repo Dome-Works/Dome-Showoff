@@ -22,7 +22,7 @@ The page reads like a DOME session. Same dark tokens, same fonts, same logo as t
 
 | # | Component | Anchor | Content |
 |---|---|---|---|
-| 1 | `SiteHeader.vue` | n/a | Logo (inline SVG) + "DOME"; anchors Tour · Features · Architecture · Install; `v{VERSION} preview` chip; `Ctrl K` hint chip; GitHub button. Collapses on mobile. |
+| 1 | `SiteHeader.vue` | n/a | Logo (inline SVG) + "DOME"; brand link to `/#`; home section links (`/#tour` etc.) Tour · Features · Architecture · Install; `v{VERSION} preview` chip; `Ctrl K` hint chip; GitHub button. Collapses on mobile. |
 | 2 | `Hero.vue` | n/a | H1 "Your entire Docker infrastructure, under one roof."; sub = the About line; CTAs "Get started" (`#install`) and "View on GitHub". Large Overview or Topology shot in `AppFrame` with a subtle primary glow. |
 | 3 | `Problem.vue` | `#problem` | H2 "Stop SSH-ing into every host." Three `TerminalCard`s (`ssh nas`, `ssh local`, `ssh edge-pi`, `docker ps` output using the fictional container names from the shots) next to the Overview shot. |
 | 4 | `Tour.vue` | `#tour` | Tabs, one real shot each: Topology · Containers · Stacks (Compose editor) · Command palette (Ctrl+K) · Hosts. `role=tablist`, arrow keys. |
@@ -211,8 +211,8 @@ Old media (`brag.mp4`, `hero-poster.jpg`, `sockets.jpg`, `exited-panel.jpg`, `di
 | keep | `$pageview`, `$pageleave` | auto |
 | keep | `section_viewed` | `section` (observes `[data-track-view]`) |
 | keep | `scroll_depth` | `percent` 25/50/75/100 |
-| keep | `nav_clicked` | `target` |
-| keep | `cta_clicked` | `cta`, `location` (section id, `footer` or `page`), `destination` (in-page anchor, URL hash such as `getting-started`, `repo` for the DOME repo, else `external`) |
+| keep | `nav_clicked` | `target` (in-page anchor, or a page path such as `/install/`; `/` for the brand link) |
+| keep | `cta_clicked` | `cta`, `location` (section id, `footer` or `page`), `destination` (in-page anchor, page path such as `/install/`, URL hash such as `getting-started`, `repo` for the DOME repo, else `external`) |
 | keep | `outbound_clicked` | `url_host`, `path` |
 | change | `install_command_copied` | `step`, `method`, `success` (clipboard write worked) |
 | add | `tour_tab_selected` | `tab` |
