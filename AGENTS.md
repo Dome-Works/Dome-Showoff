@@ -1,7 +1,7 @@
 # AGENTS.md
 
 ## What this repo is
-Single-page Vue 3 + TypeScript marketing site for **DOME** (github.com/Dome-Works/DOME), a self-hosted Docker manager. Live at https://dome-works.nl via GitHub Pages. No router, no state library, no CSS framework.
+Vue 3 + TypeScript marketing site (a home page, plus a few static pages where needed) for **DOME** (github.com/Dome-Works/DOME), a self-hosted Docker manager. Live at https://dome-works.nl via GitHub Pages. No router, no state library, no CSS framework.
 
 Read `DESIGN.md` (concept, copy, Content facts, Asset map) and `DESIGN_SYSTEM.md` (tokens, components) before any work.
 

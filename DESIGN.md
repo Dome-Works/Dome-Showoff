@@ -1,6 +1,6 @@
 # DESIGN.md: dome-works.nl
 
-Single-page Vue marketing site for **DOME** (github.com/Dome-Works/DOME, v0.8.0 preview, GPL-3.0), a self-hosted Docker manager. Audience: engineers, Docker and homelab users. Token and component contract: `DESIGN_SYSTEM.md`.
+Vue marketing site for **DOME** (github.com/Dome-Works/DOME, v0.8.0 preview, GPL-3.0), a self-hosted Docker manager. Audience: engineers, Docker and homelab users. Token and component contract: `DESIGN_SYSTEM.md`.
 
 ## Concept: "ops console"
 The page reads like a DOME session. Same dark tokens, same fonts, same logo as the v0.8.0 app, so real screenshots blend into the page. Dot-grid canvas background (as in the Topology view), mono eyebrows like `// 01 · topology`, a header styled like the app header with a `Ctrl K` hint chip, screenshots in a plain app-window frame, terminal cards for the "before" state.
@@ -18,6 +18,8 @@ The page reads like a DOME session. Same dark tokens, same fonts, same logo as t
 | 8 | **Accessible by default:** visible focus ring, `role=tablist` with arrow keys, text contrast ≥ 4.5:1, images with `width`/`height` and alt text. | Keyboard and screen-reader users are engineers too. |
 
 ## Page structure (one component per section, `src/components/sections/`)
+**Home page (`/`)**
+
 | # | Component | Anchor | Content |
 |---|---|---|---|
 | 1 | `SiteHeader.vue` | n/a | Logo (inline SVG) + "DOME"; anchors Tour · Features · Architecture · Install; `v{VERSION} preview` chip; `Ctrl K` hint chip; GitHub button. Collapses on mobile. |
@@ -29,6 +31,13 @@ The page reads like a DOME session. Same dark tokens, same fonts, same logo as t
 | 7 | `Install.vue` | `#install` | Both warnings (below), then tabs "Published images" and "From source", commands verbatim (below). `CodeBlock` with copy button (`$` not copied). Link "Full guide on GitHub" → `{REPO_URL}#getting-started`. |
 | 8 | `SiteFooter.vue` | n/a | GPL-3.0; links Releases · Changelog · Discussions · Issues · Security; "Made by MathijsNabbe". |
 
+**Planned pages (not built yet)**
+| Path | Content |
+|---|---|
+| `/install/` | Installing, configuring and maintaining DOME. |
+| `/multi-host/` | Managing Docker on multiple hosts. |
+| `/compose/` | Editing and deploying Compose stacks in a web UI. |
+
 ## Copy voice
 **Do**
 - Short, imperative sentences. Concrete nouns: `docker ps`, Compose, Socket, host, volume, GHCR.
@@ -39,7 +48,7 @@ The page reads like a DOME session. Same dark tokens, same fonts, same logo as t
 **Don't**
 - No em dashes anywhere (copy, alt text, docs).
 - No "revolutionary", "seamless", "powerful", "next-gen", "effortless".
-- No competitor names.
+- Competitor names may appear briefly in body copy. Never claim or imply differences. Never use them in titles or meta descriptions.
 - No invented features, metrics, testimonials or star counts.
 - Nothing that contradicts the Limits list.
 
@@ -84,6 +93,9 @@ The page reads like a DOME session. Same dark tokens, same fonts, same logo as t
 - Each Socket only talks to the Docker Engine on its own host, through the local Unix socket.
 - The Server pairs with each Socket using the Socket's key and pins the Socket's certificate.
 
+**Install: prerequisites**
+- [Docker Engine](https://docs.docker.com/engine/) with Docker Compose v2.
+
 **Install: published images (verbatim)**
 1. Download `docker-compose.yml` or clone the repository.
 2. `docker compose up -d`
@@ -93,6 +105,7 @@ The page reads like a DOME session. Same dark tokens, same fonts, same logo as t
 6. DOME pairs with the Socket and the host status turns green.
 - Update: `docker compose pull`, then `docker compose up -d`.
 - More hosts: run a Socket on every Docker host (the `socket` service from `docker-compose.yml`); the Server must reach it over HTTPS.
+- Add each Socket with **Add host**, using a unique name, its `https://` address and the key from its logs.
 
 **Install: from source (verbatim)**
 ```
@@ -102,12 +115,50 @@ docker compose -f dev.docker-compose.yml up --build -d
 ```
 Then follow steps 3 to 5 above.
 
+**Image tags and version pinning**
+- The images (`ghcr.io/dome-works/server`, `ghcr.io/dome-works/socket`, `ghcr.io/dome-works/client`) are tagged `latest`, `MAJOR`, `MAJOR.MINOR` and the exact version.
+- Pre-releases get only their exact version tag.
+- To pin a version, replace `latest` in all three images with the same version.
+
+**Configuration (environment variables, for example in your Compose file)**
+| Component | Variable | Default | Purpose |
+|---|---|---|---|
+| Server | `ConnectionStrings__Dome` | `Data Source=/var/lib/dome/dome.db` | SQLite database location |
+| Server | `DOME_RESET_ADMIN` | Unset | `true` deletes the admin account at startup |
+| Socket | `DOME_SOCKET_KEY` | Unset (generated) | Set your own Socket key |
+| Socket | `Socket__CertificateDirectory` | `/var/lib/dome-socket` | Where the Socket keeps its key and certificate |
+| Socket | `Docker__Endpoint` | `unix:///var/run/docker.sock` | Docker Engine socket |
+| Socket | `Docker__Compose__WorkingRoot` | `/var/lib/dome/compose` | Where the Socket writes stack Compose files |
+| Compose host | `DOCKER_SOCKET_PATH` | `/var/run/docker.sock` | Docker socket on the host, mounted into the Socket |
+| Compose host | `DOME_COMPOSE_ROOT` | `/var/lib/dome/compose` | Host folder for stack Compose files. Must be the same path inside and outside the container so bind mounts in stacks resolve. |
+
+**Data and backups**
+- The Server stores everything in SQLite in the `dome-data` volume, at `/var/lib/dome/dome.db`. The volume survives updates.
+- `docker compose down -v` deletes it, so do not use `-v` unless you want to start over.
+- To back up, stop the Server and copy the volume.
+
+**Reset the admin password** (Sockets, stacks and settings are kept)
+1. Add `DOME_RESET_ADMIN: "true"` to the Server's `environment`.
+2. Run `docker compose up -d`.
+3. Open DOME and create the admin account again.
+4. Remove `DOME_RESET_ADMIN`.
+5. Run `docker compose up -d` again.
+- Warning: "Do not skip steps 4 and 5. While the variable is set, every restart deletes the admin account."
+
+**Troubleshooting**
+| Problem | What to check |
+|---|---|
+| Host is unreachable | The Socket is running and the address is reachable from the Server. Inside Docker, use `https://socket:8080`, not `localhost`. Check firewalls between hosts. |
+| Needs pairing or key rejected | Enter the key from the Socket's logs with **Change key** in the host's Settings tab. Server and Socket must run the same DOME version. |
+| Certificate changed | The Socket's `socket-data` volume was recreated. Use **Change key** with the new key from its logs. |
+| No containers listed | Docker is running and `/var/run/docker.sock` is mounted into the Socket and readable. |
+
 **Security**
 - One admin account, created at onboarding on first visit. Finish onboarding right after installing.
 - Sessions are HttpOnly cookies valid for 7 days of use; logging out ends every session on all devices.
 - Login attempts are limited to 5 per minute per client address.
 - Sockets only accept requests with their key. The Server pins each Socket's self-signed certificate on pairing and refuses a different one.
-- The Client serves plain HTTP; put a TLS reverse proxy (for example Caddy or Traefik) in front of port 5200.
+- The Client serves plain HTTP; put a TLS reverse proxy (for example Caddy or Traefik) in front of port 5200. When it sends `X-Forwarded-Proto: https`, the session cookie is marked `Secure`.
 
 **Telemetry (DOME app):** off by default, chosen during onboarding, changeable in Settings. When on, the Server sends one anonymous `instance_heartbeat` at startup and every 24 hours with Socket and stack counts. Never names, addresses, Compose files, container, image or host names, page views or clicks.
 
@@ -171,4 +222,4 @@ Old media (`brag.mp4`, `hero-poster.jpg`, `sockets.jpg`, `exited-panel.jpg`, `di
 | remove | `hero_video_played`, `hero_video_progress`, `hero_video_unmuted`, `showcase_row_viewed` | |
 
 ## Out of scope
-GSAP or other animation libraries beyond `motion`, a light mode, a live demo, a hero video, GitHub star counts, competitor tables, i18n, extra pages.
+GSAP or other animation libraries beyond `motion`, a light mode, a live demo, a hero video, GitHub star counts, competitor tables, i18n.
