@@ -57,7 +57,7 @@ function onCopied(success: boolean, step: string) {
 
   <PageSection id="configuration" title="Configuration">
     <p>Set these as environment variables, for example in your Compose file.</p>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Environment variables">
+    <div class="table-wrap">
       <table>
         <thead>
           <tr>
@@ -70,9 +70,9 @@ function onCopied(success: boolean, step: string) {
         <tbody>
           <tr v-for="[component, name, value, purpose] in variables" :key="name">
             <th scope="row"><code>{{ name }}</code></th>
-            <td>{{ component }}</td>
-            <td><code v-if="value">{{ value }}</code><template v-else>Unset{{ name === 'DOME_SOCKET_KEY' ? ' (generated)' : '' }}</template></td>
-            <td>{{ purpose }}</td>
+            <td data-label="Component">{{ component }}</td>
+            <td data-label="Default"><code v-if="value">{{ value }}</code><template v-else>Unset{{ name === 'DOME_SOCKET_KEY' ? ' (generated)' : '' }}</template></td>
+            <td data-label="Purpose">{{ purpose }}</td>
           </tr>
         </tbody>
       </table>
@@ -85,13 +85,21 @@ function onCopied(success: boolean, step: string) {
 
   <PageSection id="backups" title="Data and backups">
     <p>
-      The Server stores everything in SQLite, at <code>/var/lib/dome/dome.db</code> in the <code>dome-data</code>
-      volume. The volume survives updates.
+      DOME keeps its data in three places. The Server has a database. Every Docker host has its own Socket volume and
+      Compose folder. The volumes survive updates.
     </p>
-    <p>To back up, stop the Server and copy the volume.</p>
+    <ul>
+      <li>The <code>dome-data</code> volume: the Server's SQLite database, <code>/var/lib/dome/dome.db</code>.</li>
+      <li>The <code>socket-data</code> volume: the Socket's key and certificate.</li>
+      <li>The <code>/var/lib/dome/compose</code> folder on the host: the Compose files of your stacks.</li>
+    </ul>
+    <p>
+      For a full backup, stop the Server and copy <code>dome-data</code>. Then, on every host, stop the Socket and copy
+      <code>socket-data</code> and the Compose folder.
+    </p>
     <p class="warning">
-      <strong>Warning:</strong> <code>docker compose down -v</code> deletes the volume. Do not use <code>-v</code> unless
-      you want to start over.
+      <strong>Warning:</strong> <code>docker compose down -v</code> deletes both volumes. Do not use <code>-v</code>
+      unless you want to start over.
     </p>
   </PageSection>
 

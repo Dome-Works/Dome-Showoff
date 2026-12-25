@@ -25,7 +25,7 @@ defineProps<{ eyebrow: string; title: string }>()
   justify-items: start;
   gap: var(--space-5);
 }
-:slotted(p) {
+.copy > :deep(p:not(.eyebrow)) {
   max-width: 40rem;
   color: var(--text-muted);
 }

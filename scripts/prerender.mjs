@@ -11,7 +11,7 @@ for (const marker of [headMarker, htmlMarker]) {
   if (!template.includes(marker)) throw new Error(`prerender: ${marker} is missing from dist/index.html`)
 }
 // the title in index.html is for the dev server only, each page brings its own
-template = template.replace(/\s*<title>DOME<\/title>/, '')
+template = template.replace('<title>DOME</title>', '')
 
 const { pages, notFound, render, VERSION, REPO_URL } = await import(new URL('.ssr/entry-server.js', dist))
 // every rendered page, including the 404 page, which is not in pages (no sitemap entry)
@@ -46,7 +46,7 @@ const structuredData = (page) =>
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
       },
     ],
-  }).replace(/</g, '\\u003c')
+  }).replaceAll('<', String.raw`\u003c`)
 
 function head(page) {
   const title = escape(page.title)

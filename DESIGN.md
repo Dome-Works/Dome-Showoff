@@ -40,7 +40,7 @@ The page reads like a DOME session. Same dark tokens, same fonts, same logo as t
 | 3 | `AppFrame` | n/a | `hosts.jpg` with a one-line caption. |
 | 4 | `PageSection` | `#pin-version` | Image tags; replace `latest` in all three images. |
 | 5 | `PageSection` | `#configuration` | Environment variables table; `DOME_COMPOSE_ROOT` note. |
-| 6 | `PageSection` | `#backups` | `dome-data` volume, how to back up, `down -v` warning. |
+| 6 | `PageSection` | `#backups` | What is stored where, full backup, `down -v` warning. |
 | 7 | `PageSection` | `#reset-password` | The 5 steps and the warning. |
 | 8 | `PageSection` | `#https` | TLS reverse proxy, `X-Forwarded-Proto`, no internet exposure. |
 
@@ -167,9 +167,10 @@ Then follow steps 3 to 5 above.
 | Compose host | `DOME_COMPOSE_ROOT` | `/var/lib/dome/compose` | Host folder for stack Compose files. Must be the same path inside and outside the container so bind mounts in stacks resolve. |
 
 **Data and backups**
-- The Server stores everything in SQLite in the `dome-data` volume, at `/var/lib/dome/dome.db`. The volume survives updates.
-- `docker compose down -v` deletes it, so do not use `-v` unless you want to start over.
-- To back up, stop the Server and copy the volume.
+- The Server stores its data in SQLite in the `dome-data` volume, at `/var/lib/dome/dome.db`. The volume survives updates.
+- `docker-compose.yml` keeps two more things outside `dome-data`, on every Docker host: the `socket-data` volume (the Socket's key and certificate) and the `DOME_COMPOSE_ROOT` folder (stack Compose files).
+- `docker compose down -v` deletes both volumes, so do not use `-v` unless you want to start over.
+- Full backup: stop the Server and copy `dome-data`; on every host, stop the Socket and copy `socket-data` and the Compose folder. Copying only `dome-data` is a database backup.
 
 **Reset the admin password** (Sockets, stacks and settings are kept)
 1. Add `DOME_RESET_ADMIN: "true"` to the Server's `environment`.
