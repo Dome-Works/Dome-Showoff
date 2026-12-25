@@ -1,7 +1,7 @@
 import type { Component } from 'vue'
 import Home from './pages/Home.vue'
 
-export type Page = { path: string; title: string; description: string; component: Component }
+export type Page = { path: string; title: string; description: string; component: Component; preload?: string }
 
 export const pages: Page[] = [
   {
@@ -10,5 +10,6 @@ export const pages: Page[] = [
     description:
       'DOME is a self-hosted web app that shows and manages the Docker containers and Compose stacks on all your hosts from one place.',
     component: Home,
+    preload: '/media/topology.jpg',
   },
 ]

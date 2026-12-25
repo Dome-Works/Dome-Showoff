@@ -1,11 +1,55 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 
 const dist = new URL('../dist/', import.meta.url)
-const marker = '<!--app-html-->'
-const template = await readFile(new URL('index.html', dist), 'utf8')
-if (!template.includes(marker)) throw new Error(`prerender: ${marker} is missing from dist/index.html`)
+const origin = 'https://dome-works.nl'
+const image = `${origin}/media/og.jpg`
+const imageAlt = 'DOME topology view of the host nas, with the media and monitoring stacks linked to their running containers.'
+const headMarker = '<!--app-head-->'
+const htmlMarker = '<!--app-html-->'
+let template = await readFile(new URL('index.html', dist), 'utf8')
+for (const marker of [headMarker, htmlMarker]) {
+  if (!template.includes(marker)) throw new Error(`prerender: ${marker} is missing from dist/index.html`)
+}
+// the title in index.html is for the dev server only, each page brings its own
+template = template.replace(/\s*<title>DOME<\/title>/, '')
 
 const { pages, render } = await import(new URL('.ssr/entry-server.js', dist))
+
+for (const key of ['title', 'description']) {
+  if (new Set(pages.map((page) => page[key])).size !== pages.length) {
+    throw new Error(`prerender: two pages share a ${key}`)
+  }
+}
+
+const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }
+const escape = (value) => value.replace(/[&<>"]/g, (char) => entities[char])
+
+function head(page) {
+  const title = escape(page.title)
+  const description = escape(page.description)
+  const url = escape(origin + page.path)
+  return [
+    `<title>${title}</title>`,
+    `<meta name="description" content="${description}" />`,
+    page.preload && `<link rel="preload" as="image" href="${escape(page.preload)}" fetchpriority="high" />`,
+    `<link rel="canonical" href="${url}" />`,
+    `<meta property="og:site_name" content="DOME" />`,
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:title" content="${title}" />`,
+    `<meta property="og:description" content="${description}" />`,
+    `<meta property="og:image" content="${image}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${escape(imageAlt)}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${title}" />`,
+    `<meta name="twitter:description" content="${description}" />`,
+    `<meta name="twitter:image" content="${image}" />`,
+  ]
+    .filter(Boolean)
+    .join('\n    ')
+}
 
 for (const page of pages) {
   const html = await render(page)
@@ -13,8 +57,17 @@ for (const page of pages) {
   if (h1 !== 1) throw new Error(`prerender: ${page.path} has ${h1} <h1 elements, expected exactly 1`)
   const dir = new URL(`.${page.path.replace(/\/?$/, '/')}`, dist)
   await mkdir(dir, { recursive: true })
-  // replacer function: keeps `$` sequences in the HTML literal
-  await writeFile(new URL('index.html', dir), template.replace(marker, () => html))
+  // replacer functions: keep `$` sequences literal
+  const document = template.replace(headMarker, () => head(page)).replace(htmlMarker, () => html)
+  const titles = document.match(/<title>/g)?.length ?? 0
+  if (titles !== 1) throw new Error(`prerender: ${page.path} has ${titles} <title> elements, expected exactly 1`)
+  await writeFile(new URL('index.html', dir), document)
 }
+
+const urls = pages.map((page) => `  <url>\n    <loc>${escape(origin + page.path)}</loc>\n  </url>\n`)
+await writeFile(
+  new URL('sitemap.xml', dist),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('')}</urlset>\n`,
+)
 
 await rm(new URL('.ssr/', dist), { recursive: true })
